@@ -4,6 +4,11 @@ Jogo de digitação espacial em WebGL, no estilo ZType: cada letra certa é um d
 
 **Jogar:** https://rsaesm-byte.github.io/TypeAway/
 
+## Modos
+
+- **A · Padrão**: começa com uma intro cinematográfica em 3D (WebGL). O piloto sai do hangar, sobe na nave e decola; a nave atravessa as nuvens e chega à órbita, onde o piloto faz um joinha e diz "Vamos lá!". A intro termina com o salto para a velocidade de dobra e pode ser pulada com Esc.
+- **B · Bahia**: a versão zoeira, sem intro e com a tela de derrota especial.
+
 ## Recursos
 
 - Palavras em **português, inglês e espanhol** (escolha antes de começar)
