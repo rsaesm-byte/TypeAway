@@ -15,13 +15,15 @@
 :root{color-scheme:dark;--bg:#0a0509;--ink:#f3eef2;--muted:#b9a8b6;--ice:#9be7ff;--red:#ff5a4e;--gold:#ffc93c;--panel:#160b14ee;--line:#3a2236;--tier:#9be7ff;--pulse:0}
 *{box-sizing:border-box;min-width:0}
 body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 "Chakra Petch",system-ui,sans-serif;overflow-x:clip}
-.wrap{max-width:1180px;margin:0 auto;padding:clamp(14px,2.5vw,28px) max(3vw,10px)}
-.top{margin-bottom:12px}
-h1{font:700 clamp(28px,4.5vw,44px)/1.05 "Chakra Petch",sans-serif;margin:0}
+html,body{height:100%}
+.wrap{max-width:1320px;margin:0 auto;height:100vh;height:100dvh;display:flex;flex-direction:column;gap:clamp(6px,1vh,10px);padding:clamp(8px,1.2vh,16px) max(2vw,10px);background:var(--bg)}
+.wrap:fullscreen{max-width:none;width:100%}
+.top{flex:none;display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:6px 16px}
+h1{font:700 clamp(22px,3.4vh,36px)/1.05 "Chakra Petch",sans-serif;margin:0}
 h1 span{color:var(--ice)}
-.top p{margin:2px 0 0;color:var(--muted)}
-#game{position:relative;height:clamp(460px,76vh,780px);border-radius:18px;overflow:hidden;cursor:crosshair;background:#07040a;box-shadow:0 30px 60px -30px #000,inset 0 0 0 1px var(--line)}
-#game:fullscreen{border-radius:0;height:100vh}
+.top p{margin:2px 0 0;color:var(--muted);font-size:clamp(13px,1.6vh,15px)}
+#game{position:relative;flex:1 1 auto;min-height:240px;border-radius:18px;overflow:hidden;cursor:crosshair;background:#07040a;box-shadow:0 30px 60px -30px #000,inset 0 0 0 1px var(--line)}
+
 #cv{position:absolute;inset:0;width:100%;height:100%;display:block}
 #labels{position:absolute;inset:0;pointer-events:none;overflow:hidden}
 .lb{position:absolute;left:0;top:0;padding:1px 9px;border-radius:6px;background:#120810d9;border:1px solid #ffffff22;
@@ -50,7 +52,7 @@ h1 span{color:var(--ice)}
 .heat .tl{display:inline-block;margin-top:4px;font:700 22px/1 "Chakra Petch",sans-serif;color:var(--tier);text-shadow:0 0 12px var(--tier);transform:scale(calc(1 + var(--pulse)*.18))}
 .judge{position:absolute;left:50%;top:58%;transform:translate(-50%,-50%);text-align:center;pointer-events:none;z-index:4}
 .judge b{display:block;font:700 clamp(26px,4.5vw,44px)/1 "Chakra Petch",sans-serif;letter-spacing:2px;opacity:0}
-.judge b.go{animation:jd .45s ease-out forwards}
+.judge b.jgo{animation:jd .45s ease-out forwards}
 @keyframes jd{0%{opacity:1;transform:scale(1.5)}25%{transform:scale(1)}80%{opacity:1}to{opacity:0;transform:translateY(-10px)}}
 .judge span{display:block;font:700 18px "Chakra Petch",sans-serif;color:#fff;opacity:.85;margin-top:4px;font-variant-numeric:tabular-nums}
 .j-p{background:linear-gradient(90deg,#ff4fd8,#ffe36e,#5cf2c8,#9be7ff);-webkit-background-clip:text;background-clip:text;color:transparent;filter:drop-shadow(0 0 10px #ff4fd8aa)}
@@ -85,8 +87,8 @@ button:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
 .jt{display:flex;flex-wrap:wrap;gap:6px 14px;font-size:14px;margin:0 0 14px}
 .jt b{font-weight:700}
 kbd{font:600 13px "Chakra Petch",sans-serif;border:1px solid var(--line);border-bottom-width:3px;border-radius:5px;padding:0 6px;color:var(--ink);background:#ffffff0d;white-space:nowrap}
-.bar{display:flex;flex-wrap:wrap;gap:8px;justify-content:flex-end;margin-top:10px}
-.bar button{min-height:44px;padding:0 16px;border-radius:10px;border:1px solid var(--line);background:#ffffff08;color:var(--ink);font:600 15px "Chakra Petch",sans-serif;cursor:pointer}
+.bar{display:flex;flex-wrap:wrap;gap:6px;justify-content:flex-end}
+.bar button{min-height:40px;padding:0 14px;border-radius:10px;border:1px solid var(--line);background:#ffffff08;color:var(--ink);font:600 15px "Chakra Petch",sans-serif;cursor:pointer}
 /* Tela de derrota */
 .over .box{width:min(640px,100%)}
 .sign{perspective:700px;text-align:center;margin:0 0 14px}
@@ -115,16 +117,24 @@ kbd{font:600 13px "Chakra Petch",sans-serif;border:1px solid var(--line);border-
   text-shadow:1px 1px 0 #f0a020,2px 2px 0 #d8861a,3px 3px 0 #b86a12,4px 4px 0 #8c4a0a,6px 7px 10px #000,0 0 22px #ffb020,0 0 44px #ff6a00}
 .fwrap.ssj .majin{opacity:1;animation:pump .9s ease-in-out infinite}
 @keyframes pump{50%{transform:translateX(-50%) perspective(500px) rotateX(18deg) scale(1.08)}}
-.kwrap{perspective:1200px;margin-top:16px}
-.kbd{position:relative;max-width:900px;margin:0 auto;padding:14px 14px 10px;border-radius:18px;transform:rotateX(34deg);transform-origin:50% 0;overflow:hidden;
-  background:linear-gradient(#1d111b,#0c060b);box-shadow:0 40px 50px -24px #000,inset 0 0 0 1px #3a2236,inset 0 0 40px #000,0 0 calc(20px + var(--pulse)*30px) -6px var(--tier)}
+.kwrap{flex:none;perspective:900px;--kh:clamp(20px,3.7vh,40px);padding:0 2px calc(var(--kh)*.22)}
+.kbd{position:relative;max-width:min(1000px,calc(var(--kh)*26));margin:0 auto;padding:calc(var(--kh)*.32) calc(var(--kh)*.32) calc(var(--kh)*.18);border-radius:calc(var(--kh)*.45);overflow:hidden;
+  transform:rotateX(calc(16deg + var(--dx,0deg))) rotateY(var(--ty,0deg)) translateY(var(--dy,0px));transform-origin:50% 100%;transition:transform .16s cubic-bezier(.2,1.7,.4,1);
+  background:linear-gradient(#1d111b,#0c060b);box-shadow:0 26px 40px -22px #000,inset 0 0 0 1px #3a2236,inset 0 0 40px #000,0 0 calc(18px + var(--pulse)*36px) -4px var(--tier),0 calc(var(--kh)*.4) calc(30px + var(--pulse)*30px) -18px var(--tier)}
+.kbd::before{content:'';position:absolute;left:4%;right:4%;bottom:0;height:3px;border-radius:3px;background:var(--tier);box-shadow:0 0 18px 4px var(--tier);opacity:calc(.45 + var(--pulse)*.55)}
+.kbd::after{content:'';position:absolute;inset:0;pointer-events:none;mix-blend-mode:screen;background:linear-gradient(100deg,transparent 42%,color-mix(in srgb,var(--tier) 22%,transparent) 50%,transparent 58%);background-size:260% 100%;animation:sweep var(--sw,3.6s) linear infinite}
+@keyframes sweep{from{background-position:130% 0}to{background-position:-130% 0}}
+
 .kbd.fever{animation:hue 1.2s linear infinite}
 @keyframes hue{to{filter:hue-rotate(360deg)}}
-.kr{display:flex;gap:6px;margin-bottom:7px}
-.k{flex:var(--w,1) 1 0;height:42px;border-radius:8px;position:relative;display:grid;place-items:center;font:600 15px "Chakra Petch",sans-serif;color:#e9dfe7;
-  background:linear-gradient(#3d2b3a,#251720);box-shadow:0 6px 0 #110910,0 8px 10px #000,inset 0 1px 0 #ffffff26;transition:transform .12s,box-shadow .25s,background .3s,color .3s;white-space:nowrap;overflow:hidden}
-.k small{font-size:12px;color:#b9a8b6}
-.k.p{transform:translateY(5px);transition:none;color:#0a0509;background:linear-gradient(#fff,var(--tier));box-shadow:0 1px 0 #110910,0 2px 4px #000,0 0 22px 4px var(--tier),0 0 60px 6px var(--tier)}
+.kr{display:flex;gap:calc(var(--kh)*.15);margin-bottom:calc(var(--kh)*.17)}
+.kr:last-child{margin-bottom:0}
+.k{flex:var(--w,1) 1 0;height:var(--kh);border-radius:calc(var(--kh)*.2);position:relative;display:grid;place-items:center;font:600 calc(var(--kh)*.38) "Chakra Petch",sans-serif;color:#e9dfe7;
+  text-shadow:0 0 6px color-mix(in srgb,var(--tier) 55%,transparent);
+  background:linear-gradient(#3d2b3a,#251720);box-shadow:0 calc(var(--kh)*.14) 0 #110910,0 calc(var(--kh)*.2) 10px #000,inset 0 1px 0 #ffffff26,inset 0 -2px 6px -2px color-mix(in srgb,var(--tier) 40%,transparent);transition:transform .12s,box-shadow .3s,background .35s,color .3s;white-space:nowrap;overflow:hidden}
+.k small{font-size:calc(var(--kh)*.3);color:#b9a8b6}
+.k.rp{background:linear-gradient(color-mix(in srgb,var(--tier) 55%,#3d2b3a),#251720);box-shadow:0 calc(var(--kh)*.14) 0 #110910,0 0 16px 1px var(--tier),inset 0 1px 0 #ffffff40;transition:none;transform:translateY(1px)}
+.k.p{transform:translateY(calc(var(--kh)*.12));transition:none;color:#0a0509;background:linear-gradient(#fff,var(--tier));box-shadow:0 1px 0 #110910,0 2px 4px #000,0 0 22px 4px var(--tier),0 0 60px 6px var(--tier)}
 .k.p small{color:#0a0509}
 .k.bad.p{background:linear-gradient(#fff,#ff3b3b);box-shadow:0 1px 0 #110910,0 0 26px 6px #ff3b3b}
 .k.nx{box-shadow:0 6px 0 #110910,0 8px 10px #000,inset 0 0 0 2px var(--tier),0 0 16px -2px var(--tier);animation:nx .7s ease-in-out infinite}
@@ -132,11 +142,12 @@ kbd{font:600 13px "Chakra Petch",sans-serif;border:1px solid var(--line);border-
 .wave{position:absolute;width:16px;height:16px;border-radius:50%;border:2px solid var(--tier);box-shadow:0 0 24px var(--tier),inset 0 0 24px var(--tier);pointer-events:none;transform:translate(-50%,-50%);animation:wv .65s ease-out forwards;mix-blend-mode:screen}
 .wave.bad{border-color:#ff3b3b;box-shadow:0 0 24px #ff3b3b}
 @keyframes wv{to{width:620px;height:620px;opacity:0}}
-.spd{display:flex;align-items:center;gap:10px;margin:0 auto 8px;max-width:900px;font-size:14px;color:var(--muted)}
+.spd{display:flex;align-items:center;gap:10px;margin:0 auto calc(var(--kh)*.28);max-width:min(1000px,calc(var(--kh)*26));font-size:13px;color:var(--muted)}
 .spd .tr{flex:1;height:8px;border-radius:99px;background:#ffffff12;overflow:hidden}
 .spd .fi{height:100%;width:10%;background:linear-gradient(90deg,#9be7ff,var(--tier));box-shadow:0 0 12px var(--tier)}
 .spd b{font:700 18px "Chakra Petch",sans-serif;color:var(--ink);font-variant-numeric:tabular-nums;white-space:nowrap;min-width:9ch;text-align:right}
-@media(max-width:700px){.kwrap{display:none}}
+@media(max-width:700px),(max-height:520px){.kwrap{display:none}}
+@media(max-height:760px){.top p{display:none}}
 @media(prefers-reduced-motion:reduce){.kbd.fever,.k.nx{animation:none}}
 .kg{position:absolute;top:12px;right:12px;z-index:3;background:#1c0409e6;border:2px solid var(--gold);border-radius:12px;padding:4px 14px;text-align:center;opacity:0;transform:scale(.6);transition:opacity .3s,transform .3s cubic-bezier(.2,1.6,.4,1)}
 .kg small{display:block;font-size:12px;color:var(--gold);letter-spacing:2px;font-weight:700}
@@ -158,7 +169,13 @@ kbd{font:600 13px "Chakra Petch",sans-serif;border:1px solid var(--line);border-
 </head>
 <body>
 <div class="wrap">
-  <div class="top"><h1>Type<span>Away</span></h1><p>Digite no ritmo: quanto mais rápido e sem erros, maior o multiplicador. Acentos contam.</p></div>
+  <div class="top"><div><h1>Type<span>Away</span></h1><p>Digite no ritmo: quanto mais rápido e sem erros, maior o multiplicador. Acentos contam.</p></div>
+<div class="bar">
+    <button id="bMusic">Música: ligada</button>
+    <button id="bSound">Som: ligado</button>
+    <button id="bFull">Tela cheia</button>
+    <button id="bPause">Pausar</button>
+  </div></div>
 
   <div id="game">
     <canvas id="cv"></canvas>
@@ -245,12 +262,7 @@ kbd{font:600 13px "Chakra Petch",sans-serif;border:1px solid var(--line);border-
     <div class="kbd" id="kbd"></div>
   </div>
 
-  <div class="bar">
-    <button id="bMusic">Música: ligada</button>
-    <button id="bSound">Som: ligado</button>
-    <button id="bFull">Tela cheia</button>
-    <button id="bPause">Pausar</button>
-  </div>
+
 </div>
 
 <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
@@ -355,11 +367,15 @@ kbdEl.querySelectorAll('.k').forEach(k=>KEYS[k.dataset.k]=k);
 function keysFor(ch){if(!ch)return[];if(ch==='ç')return['ç'];const d=ch.normalize('NFD'),base=d[0],m=d.slice(1);
   if(!m)return[base];const acc=/[\u0301\u0300]/.test(m)?'acute':/[\u0302\u0303]/.test(m)?'tilde':null;return acc?[acc,base]:[base]}
 function kbPress(ids,bad){
-  if(!kbdEl.offsetParent)return;const kr=kbdEl.getBoundingClientRect();
+  if(!kbdEl.offsetParent)return;
   ids.forEach((id,i)=>{const k=KEYS[id];if(!k)return;setTimeout(()=>{
     k.classList.toggle('bad',!!bad);k.classList.remove('p');void k.offsetWidth;k.classList.add('p');clearTimeout(k._t);k._t=setTimeout(()=>k.classList.remove('p','bad'),110);
-    if(i===ids.length-1){const r=k.getBoundingClientRect(),w=document.createElement('div');w.className='wave'+(bad?' bad':'');
-      w.style.left=(r.left+r.width/2-kr.left)/(kr.width/kbdEl.offsetWidth)+'px';w.style.top=(r.top+r.height/2-kr.top)/(kr.height/kbdEl.offsetHeight)+'px';kbdEl.appendChild(w);setTimeout(()=>w.remove(),700)}},i*45)})}
+    if(i===ids.length-1){const cx=k.offsetLeft+k.offsetWidth/2,cy=k.offsetTop+k.offsetHeight/2,kw=k.offsetHeight*1.15,W2=kbdEl.offsetWidth;
+      const w=document.createElement('div');w.className='wave'+(bad?' bad':'');w.style.left=cx+'px';w.style.top=cy+'px';kbdEl.appendChild(w);setTimeout(()=>w.remove(),700);
+      if(!bad)for(const o of Object.values(KEYS)){if(o===k)continue;const d=Math.hypot(o.offsetLeft+o.offsetWidth/2-cx,o.offsetTop+o.offsetHeight/2-cy)/kw;
+        if(d<3.3)setTimeout(()=>{o.classList.add('rp');setTimeout(()=>o.classList.remove('rp'),170)},d*42)}
+      const rx=(cx/W2-.5)*2,ry=cy/kbdEl.offsetHeight;kbdEl.style.setProperty('--ty',(rx*(bad?-5:3.5)).toFixed(2)+'deg');kbdEl.style.setProperty('--dx',(ry*(bad?4:2.5)).toFixed(2)+'deg');kbdEl.style.setProperty('--dy',(bad?5:2)+'px');
+      clearTimeout(kbdEl._t);kbdEl._t=setTimeout(()=>{kbdEl.style.setProperty('--ty','0deg');kbdEl.style.setProperty('--dx','0deg');kbdEl.style.setProperty('--dy','0px')},90)}},i*45)})}
 let hintKeys=[];
 function setHint(ch){const ids=keysFor(ch);if(ids.join()===hintKeys.join())return;hintKeys.forEach(i=>KEYS[i]&&KEYS[i].classList.remove('nx'));hintKeys=ids;ids.forEach(i=>KEYS[i]&&KEYS[i].classList.add('nx'))}
 
@@ -675,7 +691,7 @@ function updateTrail(dt,run){
 // ================= INTERFACE =================
 const toast=$('toast'),jdg=$('jdg'),jcombo=$('jcombo'),heatEl=$('heat');
 function say(big,small,ms=1400){toast.firstElementChild.textContent=big;toast.lastElementChild.textContent=small||'';toast.classList.add('show');clearTimeout(say.t);say.t=setTimeout(()=>toast.classList.remove('show'),ms)}
-function judge(j){jdg.className='';jdg.textContent=j.n;void jdg.offsetWidth;jdg.className=j.c+' go';jcombo.textContent=S.combo>=5?S.combo+' combo':'';clearTimeout(judge.t);judge.t=setTimeout(()=>jcombo.textContent='',1400)}
+function judge(j){jdg.className='';jdg.textContent=j.n;void jdg.offsetWidth;jdg.className=j.c+' jgo';jcombo.textContent=S.combo>=5?S.combo+' combo':'';clearTimeout(judge.t);judge.t=setTimeout(()=>jcombo.textContent='',1400)}
 function floatTxt(x,y,txt,color){const v=new THREE.Vector3(x,y,0).project(cam),el=document.createElement('div');el.className='fl';el.textContent=txt;el.style.color=color;
   const tr=`translate(${(v.x+1)/2*W}px,${(1-v.y)/2*H}px) translate(-50%,-50%)`;el.style.transform=tr;el.style.setProperty('--t',tr);labels.appendChild(el);setTimeout(()=>el.remove(),950)}
 const mult=()=>TIERS[S.tier].m;
@@ -689,7 +705,7 @@ function setTier(){
   let t=0;for(let i=0;i<TIERS.length;i++)if(S.heat>=TIERS[i].h)t=i;
   if(S.fever&&S.heat>=78)t=5;
   if(t!==S.tier){const up=t>S.tier;S.tier=t;S.fever=t===5;
-    document.documentElement.style.setProperty('--tier',TIERS[t].c);$('heatTl').textContent=TIERS[t].n;heatEl.classList.toggle('fever',S.fever);
+    document.documentElement.style.setProperty('--tier',TIERS[t].c);kbdEl.style.setProperty('--sw',(3.6-t*.55).toFixed(2)+'s');$('heatTl').textContent=TIERS[t].n;heatEl.classList.toggle('fever',S.fever);
     if(up){if(S.fever){say('FEVER!!','x8 em tudo — não erre!',1600);tone(300,.6,'sawtooth',.08,2400);S.warp=1;S.ab=.03;for(let i=0;i<4;i++)makeComet()}
       else{tone(600+t*120,.12,'triangle',.08,1200+t*200);floatTxt(ship.position.x,ship.position.y+60,TIERS[t].n+'!',TIERS[t].c)}}}
   $('heatFi').style.width=Math.min(100,S.heat)+'%';
@@ -729,7 +745,7 @@ function key(ch){
   hud();
 }
 function miss(e,kids){if(kids)kbPress(kids,true);S.combo=0;S.heat=Math.max(0,S.heat-35);S.fever=false;setTier();tone(140,.12,'sawtooth',.06,90);
-  jdg.className='';jdg.textContent='ERROU';void jdg.offsetWidth;jdg.className='j-x go';jcombo.textContent='';
+  jdg.className='';jdg.textContent='ERROU';void jdg.offsetWidth;jdg.className='j-x jgo';jcombo.textContent='';
   if(e){e.lb.classList.remove('err');void e.lb.offsetWidth;e.lb.classList.add('err')}}
 function release(){if(S&&S.target){const e=S.target;S.target=null;setLabel(e)}}
 function emp(){
@@ -926,7 +942,7 @@ $('bStart').addEventListener('click',start);
 $('bAgain').addEventListener('click',()=>{$('pOver').hidden=true;$('pStart').hidden=false;$('bStart').focus()});
 $('bResume').addEventListener('click',()=>pause(false));
 $('bPause').addEventListener('click',()=>{if(S&&S.playing)pause(!S.paused)});
-$('bFull').addEventListener('click',()=>{try{const p=document.fullscreenElement?document.exitFullscreen():box.requestFullscreen();if(p&&p.catch)p.catch(()=>{})}catch(e){}});
+$('bFull').addEventListener('click',()=>{try{const p=document.fullscreenElement?document.exitFullscreen():document.querySelector('.wrap').requestFullscreen();if(p&&p.catch)p.catch(()=>{})}catch(e){}});
 requestAnimationFrame(frame);
 })();
 </script>
