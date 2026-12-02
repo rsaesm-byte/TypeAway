@@ -304,10 +304,11 @@ kbd{font:600 13px "Chakra Petch",sans-serif;border:1px solid var(--line);border-
 <script>
 (()=>{
 // ================= PALAVRAS =================
-const sp=s=>s.split(/\s+/).filter(Boolean);
+const sp=s=>[...new Set(s.split(/\s+/).filter(Boolean))];
 const WORDS={
 pt:{letters:'abcdefghijlmnopqrstuvxzáàâãçéêíóôõú',accent:'áâãçéêíóôõú',
-short:sp('ar eu se no um pé mão fé dó rei céu sol mar lua rio pão voz paz luz cor dia sal mel chá boi giz fim ver ler rir sim não ovo uva gás nó pó já só lá cá avó avô'),
+short:sp(`ar eu se no um pé mão fé dó rei céu sol mar lua rio pão voz paz luz cor dia sal mel chá boi giz fim ver ler rir sim não ovo uva gás nó pó já só lá cá avó avô
+asa bar cão dez fio gol ilha lar mês nau oca pai rua sapo tom vão zás bom mal ano boa fé chão`),
 main:sp(`gato casa bola café mesa sapo vaca pato rato urso foca lobo leão nave alvo raio tiro chuva vento nuvem praia verão festa dança jogo nível ponto tempo calma sonho livro papel lápis porta carro trem barco ponte praça
 amigo pipoca balão cidade escola janela caneta cadeira laranja banana tomate limão feijão arroz maçã avião ação planeta cometa órbita foguete motor escudo energia
 pássaro câmera física lâmpada próximo último código número ótimo fácil difícil rápido química sábado trânsito açúcar irmão coração canção emoção atenção caçador força cabeça criança esperança segurança lição
@@ -315,24 +316,67 @@ mochila caderno régua tesoura garfo colher prato copo garrafa panela fogão esc
 senha rede dados arquivo pasta usuário sistema chamado suporte mercado padaria farmácia hospital floresta montanha cachorro sorvete girassol abacaxi morango cenoura relógio
 mensagem ônibus borboleta chocolate bicicleta telefone servidor internet programa geladeira música árvore viagem inverno primavera galáxia satélite asteroide meteoro
 gravidade universo eclipse vulcão tempestade relâmpago trovão oceano deserto castelo dragão cavaleiro tesouro mistério aventura segredo labirinto família médico rádio vídeo
-pôr-do-sol`.replace('pôr-do-sol','')),
-long:sp('computador biblioteca travesseiro helicóptero dinossauro aniversário impressora paraquedas refrigerante apartamento universidade independência desenvolvimento extraordinário responsabilidade comunicação inteligência programação tecnologia constelação astronauta interestelar telecomunicação eletricidade imaginação')},
+abelha agulha almofada amendoim antena aquário areia armário atleta azulejo bagagem baleia bandeira barraca batata bateria bermuda biscoito blusa bolacha bombeiro bosque bússola
+cabana cadeado caixote calendário camelo caminhão camiseta canela canguru capacete caracol carimbo carteira cascata castanha cebola cereja chaleira chapéu chaveiro chinelo
+cinema circo coelho colmeia coruja cozinha cristal cupim dentista diamante dinheiro disco domingo elefante elevador envelope escorpião esmeralda esponja estojo fantasma farol
+fazenda ferramenta figueira flauta fogueira formiga fronteira fumaça futebol gaivota garagem gaveta gelatina girafa goiaba gorila granito guitarra helicóptero horizonte
+igreja ímã impressora janela jacaré joaninha juventude ladrilho lagarto lagoa lanterna lençol leque limonada lontra macaco madeira manteiga mapa marmelada martelo medalha
+melancia mercúrio microfone moinho moeda morcego mosquito navio neblina ninho novela orquídea ouriço ovelha paciência palhaço panqueca papagaio parafuso passarela pedreira
+peixe pepino perfume pianista pimenta pinguim pirata piscina planalto polvo pomada porco prateleira pulseira quadro queijo raposa receita rinoceronte robô roseira sabonete
+sacola salada sanfona sapato sereia serrote sinfonia tartaruga teatro telhado tigela tijolo toalha tomada torrada trator travesseiro trombone tubarão unicórnio uniforme vassoura
+veleiro ventilador violão vitamina xícara zebra ampulheta arquipélago bumerangue carrossel caleidoscópio
+nuvem cabo switch roteador backup firewall chamado servidor rede ativo inventário licença domínio acesso usuário senha bloqueio desbloqueio impressora monitor notebook teclado
+mouse cabo memória processador placa disco pendrive certificado navegador planilha relatório reunião projetor ramal suporte técnico atendimento agenda`),
+long:sp(`computador biblioteca travesseiro helicóptero dinossauro aniversário impressora paraquedas refrigerante apartamento universidade independência desenvolvimento extraordinário
+responsabilidade comunicação inteligência programação tecnologia constelação astronauta interestelar telecomunicação eletricidade imaginação infraestrutura configuração
+administrador armazenamento virtualização criptografia autenticação monitoramento sincronização procedimento documentação manutenção atualização implementação transformação
+paralelepípedo otorrinolaringologista inconstitucionalidade característica aproximadamente conhecimento oportunidade tranquilidade sustentabilidade interplanetário astronomia
+telescópio gravitacional velocidade aceleração combustível propulsão tripulação espaçonave navegação coordenadas trajetória atmosfera estratosfera interestelares
+supercomputador processamento compartilhamento redirecionamento indisponibilidade escalabilidade disponibilidade vulnerabilidade compatibilidade funcionalidade
+especificação personalização organização reorganização reconhecimento acompanhamento agradecimento esclarecimento entretenimento estabelecimento relacionamento
+departamento planejamento investimento orçamentário administrativo extraterrestre circunferência microprocessador hipopótamo crocodilo borboletário quilometragem
+termodinâmica fotossíntese metamorfose eletromagnético paralelismo concentração imprevisibilidade inacreditável irresponsável ornitorrinco caleidoscópio desenvolvedor`)},
 en:{letters:'abcdefghijklmnopqrstuvwxyz',accent:'',
-short:sp('go up sky run fox ice sun red day key map box cat dog web bug zip jet orb ray hit win ace fly arc ion'),
+short:sp('go up sky run fox ice sun red day key map box cat dog web bug zip jet orb ray hit win ace fly arc ion axe bee cup egg fan gem hat ink jam kit log mud net oak pen quiz rug tea van wax yak zoo'),
 main:sp(`ship laser rocket planet comet orbit galaxy shield engine pilot alien storm thunder light shadow ocean river forest mountain desert castle dragon knight treasure
 mystery secret maze stone flame frost spark pixel code debug server cloud network signal power energy matter gravity meteor asteroid nebula quasar photon neutron
 apple banana orange lemon cherry grape mango pepper bread cheese coffee window garden kitchen bottle pencil paper table chair mirror ladder bridge street market
 music guitar piano dance party smile happy brave quick silent golden silver purple yellow winter summer spring autumn rabbit tiger eagle shark whale turtle monkey
-keyboard monitor printer laptop mouse folder system update ticket support account password typing letter phrase sentence question answer rhythm voyage jazz quiz`),
-long:sp('programming extraordinary development intelligence communication independence responsibility constellation electricity imagination environment information refrigerator international photography celebration interstellar spacecraft telecommunication')},
+keyboard monitor printer laptop mouse folder system update ticket support account password typing letter phrase sentence question answer rhythm voyage jazz quiz
+anchor arrow badge balloon basket beacon blanket blossom bucket butterfly cabin camera candle canyon captain carpet castle cookie copper crystal dolphin drummer
+elephant emerald falcon feather festival fireworks fountain gadget giraffe glacier hammer harbor helmet horizon island jacket jungle kettle kingdom lantern lighthouse
+magnet marble meadow melody mermaid midnight mustard napkin needle orchestra oyster paddle parrot peanut pebble penguin pillow pirate planet pocket pumpkin puzzle
+quarter radar rainbow raven record ribbon robot saddle sailor scooter shelter shovel skeleton slipper snowflake spider sponge squirrel statue sunset sweater teapot
+thimble tornado tractor trumpet tunnel umbrella unicorn valley velvet violin volcano wagon walnut wizard wrench zipper backup router switch cable license domain
+access firewall laptop memory processor storage browser spreadsheet report meeting projector helpdesk desktop terminal`),
+long:sp(`programming extraordinary development intelligence communication independence responsibility constellation electricity imagination environment information refrigerator
+international photography celebration interstellar spacecraft telecommunication infrastructure configuration administrator virtualization cryptography authentication
+synchronization documentation maintenance implementation transformation acknowledgement characteristic approximately knowledge opportunity sustainability interplanetary
+astronomy telescope gravitational acceleration propulsion navigation coordinates trajectory atmosphere stratosphere troubleshooting deployment bandwidth availability
+scalability vulnerability compatibility functionality specification personalization organization recognition entertainment establishment relationship department
+investment extraterrestrial circumference microprocessor hippopotamus crocodile thermodynamics photosynthesis metamorphosis electromagnetic unbelievable irresponsible
+platypus kaleidoscope developer encyclopedia mathematician archaeologist professionalism disproportionate counterintelligence uncharacteristically`)},
 es:{letters:'abcdefghijlmnopqrstuvyzáéíóúñ',accent:'áéíóúñ',
-short:sp('sol mar luz paz sí yo tú pez voz rey oro ojo mes fin ir ver dar té fe red uva gas día ola más año'),
+short:sp('sol mar luz paz sí yo tú pez voz rey oro ojo mes fin ir ver dar té fe red uva gas día ola más año pan tos ley gol cal fe mía son ajo oso pie col'),
 main:sp(`nave láser cohete planeta cometa órbita galaxia escudo motor piloto estrella tormenta trueno sombra océano río bosque montaña desierto castillo dragón caballero tesoro
 misterio secreto laberinto piedra llama chispa código servidor nube señal energía materia gravedad meteoro asteroide nebulosa fotón canción corazón jamón mañana niño pequeño araña búho
-manzana plátano naranja limón cereza uva mango pimienta pan queso café ventana jardín cocina botella lápiz papel mesa silla espejo escalera puente calle mercado árbol teléfono película número pájaro
+manzana plátano naranja limón cereza mango pimienta queso café ventana jardín cocina botella lápiz papel mesa silla espejo escalera puente calle mercado árbol teléfono película número pájaro
 música guitarra piano baile fiesta sonrisa feliz valiente rápido silencio dorado plateado amarillo invierno verano primavera otoño conejo tigre águila tiburón ballena tortuga mono
-teclado monitor impresora ratón carpeta sistema usuario contraseña mensaje palabra frase pregunta respuesta mariposa compañía señor España`),
-long:sp('computadora biblioteca refrigerador helicóptero inteligencia comunicación independencia responsabilidad constelación astronauta electricidad imaginación información celebración programación universidad extraordinario dinosaurio interestelar telecomunicación')}
+teclado monitor impresora ratón carpeta sistema usuario contraseña mensaje palabra frase pregunta respuesta mariposa compañía señor
+abeja aguja almohada ancla anillo antena arena armario atleta azulejo bandera barco batería bicicleta bigote bolsillo bombero brújula bufanda caballo cabaña cadena calabaza
+calcetín camión camiseta cangrejo caracol carpintero cartera cascada castaña cebolla cereza cerveza chaqueta chimenea cinturón cohete colchón conejo corbata cuchara cuchillo
+delfín dentista diamante dinero domingo elefante enchufe escoba esmeralda espejo esponja estuche faro fantasma flauta fresa fuente galleta gallina gaviota girasol globo
+gorila granja grillo guante helado hormiga huevo isla jabón jirafa juguete ladrillo lagarto lámpara lechuga linterna loro madera maleta manguera mantequilla martillo medalla
+melón micrófono mochila molino moneda murciélago nariz nevera nido oveja paraguas pato payaso peine perfume pingüino pirata piscina pulpo pulsera queso rana regadera reloj
+rinoceronte robot sandía sartén serpiente sirena sombrero taza tenedor tijeras toalla tomate tren trompeta tucán unicornio vaca vela ventilador violín volcán yate zanahoria zapato
+copia enrutador cable licencia dominio acceso memoria procesador almacenamiento navegador informe reunión proyector soporte técnico`),
+long:sp(`computadora biblioteca refrigerador helicóptero inteligencia comunicación independencia responsabilidad constelación astronauta electricidad imaginación información
+celebración programación universidad extraordinario dinosaurio interestelar telecomunicación infraestructura configuración administrador virtualización criptografía
+autenticación sincronización documentación mantenimiento actualización implementación transformación característica aproximadamente conocimiento oportunidad
+tranquilidad sostenibilidad interplanetario astronomía telescopio gravitacional velocidad aceleración combustible propulsión tripulación navegación coordenadas
+trayectoria atmósfera estratosfera escalabilidad disponibilidad vulnerabilidad compatibilidad funcionalidad especificación personalización organización reconocimiento
+entretenimiento establecimiento departamento planificación extraterrestre circunferencia microprocesador hipopótamo cocodrilo termodinámica fotosíntesis metamorfosis
+electromagnético ornitorrinco caleidoscopio desarrollador enciclopedia matemático arqueólogo profesionalismo desproporcionado incomprensiblemente`)}
 };
 
 // ================= UTILIDADES =================
@@ -527,6 +571,17 @@ const flame=FLM(7,.85,0x9be7ff),flameCore=FLM(3,.9,0xffffff),sideFl=[FLM(4.5,.8,
  const hull=new THREE.Mesh(new THREE.LatheGeometry(prof,12),metal);hull.scale.z=.7;
  const spine=new THREE.Mesh(new THREE.BoxGeometry(2.5,30,4),dark);spine.position.set(0,-8,7);
  const canopy=new THREE.Mesh(new THREE.SphereGeometry(1,18,12),glass);canopy.scale.set(4.6,11,4.2);canopy.position.set(0,11,4.5);canopy.userData.tag='canopy';
+ const hole=new THREE.Mesh(new THREE.CylinderGeometry(1,1,.3,40),new THREE.MeshStandardMaterial({color:0x07090c,roughness:1}));hole.scale.set(2.8,1,6.2);hole.rotation.x=Math.PI/2;hole.position.set(0,11,6);
+ const hrim=new THREE.Mesh(new THREE.TorusGeometry(1,.1,8,48),new THREE.MeshStandardMaterial({color:0x3a404c,metalness:.7,roughness:.35}));hrim.scale.set(2.9,6.3,1);hrim.position.set(0,11,6.1);body.add(hole,hrim);
+ {const tex=cvTex(512,256,(g,w,h)=>{const r=44;g.beginPath();g.moveTo(r,6);g.arcTo(w-6,6,w-6,h-6,r);g.arcTo(w-6,h-6,6,h-6,r);g.arcTo(6,h-6,6,6,r);g.arcTo(6,6,w-6,6,r);g.closePath();
+    g.fillStyle='#0b3d91';g.fill();g.save();g.clip();g.fillStyle='#d62828';g.fillRect(0,h-62,w,62);g.fillStyle='#f2f2f2';g.fillRect(0,h-74,w,12);g.restore();
+    g.lineWidth=12;g.strokeStyle='#f2f2f2';g.stroke();g.textAlign='center';g.textBaseline='middle';
+    g.fillStyle='#f2f2f2';g.font='900 86px "Chakra Petch",Arial,sans-serif';g.fillText('TI da Bahia',w/2,92);
+    g.fillStyle='#ffd23c';g.font='700 40px "Chakra Petch",Arial,sans-serif';g.fillText('INFRA TEAM',w/2,h-31)});
+  const d=new THREE.Vector3(-.5,.62,.6).normalize(),pt=new THREE.Vector3(4.6*d.x,11*d.y,4.2*d.z),n=new THREE.Vector3(d.x/4.6,d.y/11,d.z/4.2).normalize();
+  const yA=new THREE.Vector3(0,0,1).addScaledVector(n,-n.z).normalize(),xA=new THREE.Vector3().crossVectors(yA,n);
+  const stk=new THREE.Mesh(new THREE.PlaneGeometry(3.6,1.8),new THREE.MeshBasicMaterial({map:tex,transparent:true,polygonOffset:true,polygonOffsetFactor:-2,depthWrite:false}));
+  stk.quaternion.setFromRotationMatrix(new THREE.Matrix4().makeBasis(xA,yA,n));stk.position.set(0,11,4.5).add(pt).addScaledVector(n,.35);stk.userData.tag='sticker';body.add(stk)}
  const ws=new THREE.Shape();ws.moveTo(6,8);ws.lineTo(34,-10);ws.lineTo(39,-20);ws.lineTo(31,-23);ws.lineTo(6,-18);ws.closePath();
  const wg=new THREE.ExtrudeGeometry(ws,{depth:2.4,bevelEnabled:true,bevelThickness:.8,bevelSize:.8,bevelSegments:1});wg.translate(0,0,-1.2);
  const wR=new THREE.Mesh(wg,metal),wL=new THREE.Mesh(wg,metal);wL.scale.x=-1;
@@ -584,15 +639,17 @@ function usedFirst(){return new Set(S.enemies.filter(e=>!e.dead).map(e=>e.disp[0
 function pick(type){
   const L=WORDS[S.lang],w=S.wave,used=usedFirst();
   if(type==='missile'){const pool=S.accents?(Math.random()<.6&&L.accent?L.accent:L.letters):[...new Set(norm(L.letters))].join('');for(let i=0;i<30;i++){const ch=pool[Math.random()*pool.length|0];if(!used.has(ch))return ch}return pool[0]}
-  let src=L.main,min,max;
+  const ALL=L.all||(L.all=[...L.main,...L.long]);let src=ALL,min,max;
   if(type==='mini'){src=L.short;min=1;max=4}
-  else if(type==='fast'){min=3;max=6}
-  else if(type==='boss'){src=L.long;min=9;max=40}
-  else if(type==='spawn'||type==='gun'){min=5;max=12}
-  else if(type==='ufo'){min=5;max=9}
-  else{min=Math.min(3+Math.floor(w/2),7);max=Math.min(6+w,12)}
-  let pool=src.filter(x=>x.length>=min&&x.length<=max);if(!pool.length)pool=src;
-  let word;for(let i=0;i<25;i++){word=low(pool[Math.random()*pool.length|0]);if(!S.accents)word=norm(word);if(!used.has(word[0]))break}
+  else if(type==='fast'){src=L.main;min=3;max=Math.min(5+Math.floor(w/3),9)}
+  else if(type==='boss'){src=L.long;min=Math.min(10+Math.floor(w/5)*2,15);max=40}
+  else if(type==='spawn'||type==='gun'){min=Math.min(6+Math.floor(w/3),10);max=Math.min(10+w,24)}
+  else if(type==='ufo'){src=L.main;min=5;max=10}
+  else{if(w>=3&&Math.random()<Math.min(.45,.1+w*.04)){src=L.long;min=9;max=Math.min(12+w,30)}else{min=Math.min(3+Math.floor(w/2),8);max=Math.min(6+Math.floor(w*1.5),20)}}
+  let pool=src.filter(x=>x.length>=min&&x.length<=max);if(pool.length<4)pool=src.filter(x=>x.length>=Math.min(min,6));if(!pool.length)pool=src;
+  const recent=S.recent||(S.recent=[]);let word;
+  for(let i=0;i<40;i++){word=low(pool[Math.random()*pool.length|0]);if(!S.accents)word=norm(word);if(!used.has(word[0])&&(i>30||!recent.includes(word)))break}
+  recent.push(word);if(recent.length>60)recent.shift();
   return word;
 }
 function spawn(type,x,y){
@@ -867,6 +924,10 @@ function makePilot(){
   const shell=sph(1.55,suit,28,20);shell.position.y=1.32;neck.add(shell);
   const vz=new THREE.Mesh(new THREE.SphereGeometry(1.42,28,18,-Math.PI*.38,Math.PI*.76,Math.PI*.24,Math.PI*.42),visor);vz.position.set(0,1.32,.2);neck.add(vz);
   const rim=new THREE.Mesh(new THREE.TorusGeometry(1.25,.09,8,28,Math.PI*1.1),gray);rim.position.set(0,1.32,.55);rim.rotation.z=Math.PI*.95;neck.add(rim);
+  {const hs=new THREE.Mesh(new THREE.CircleGeometry(.66,40),new THREE.MeshBasicMaterial({transparent:true,opacity:0,polygonOffset:true,polygonOffsetFactor:-2}));
+   const n=new THREE.Vector3(.82,.28,.5).normalize(),yA=new THREE.Vector3(0,1,0).addScaledVector(n,-n.y).normalize(),xA=new THREE.Vector3().crossVectors(yA,n);
+   hs.quaternion.setFromRotationMatrix(new THREE.Matrix4().makeBasis(xA,yA,n));hs.position.set(0,1.32,0).addScaledVector(n,1.6);neck.add(hs);
+   new THREE.TextureLoader().load('amigo.png',t=>{hs.material.map=t;hs.material.opacity=1;hs.material.needsUpdate=true},undefined,()=>{hs.visible=false})}
   const ridge=box(.32,.35,2.2,suit2);ridge.position.set(0,2.85,-.1);neck.add(ridge);
   for(const sd of[-1,1]){const lamp=cyl(.2,.24,.5,gray,12);lamp.rotation.z=Math.PI/2;lamp.position.set(sd*1.5,1.75,.35);neck.add(lamp);const lg=sph(.15,glowC,8,6);lg.position.set(sd*1.5,1.75,.62);neck.add(lg)}
   P.scale.setScalar(1.25);
@@ -895,23 +956,24 @@ function buildIntro(){
   const land=new THREE.Group();IS.add(land);IX.land=land;
   const ground=new THREE.Mesh(new THREE.PlaneGeometry(40000,40000),new THREE.MeshStandardMaterial({map:texGrass(),roughness:1}));ground.rotation.x=-Math.PI/2;land.add(ground);
   const pad=new THREE.Mesh(new THREE.CircleGeometry(110,64),new THREE.MeshStandardMaterial({map:texPad(),roughness:.95,color:0x9a9a9a}));pad.rotation.x=-Math.PI/2;pad.position.y=.3;land.add(pad);
-  const road=new THREE.Mesh(new THREE.PlaneGeometry(90,26),new THREE.MeshStandardMaterial({color:0x6d7078,roughness:1}));road.rotation.x=-Math.PI/2;road.position.set(-85,.25,-10);land.add(road);
   const mm=new THREE.MeshStandardMaterial({color:0x4b6a7d,flatShading:true,roughness:1});
   for(let i=0;i<44;i++){const a=i/44*6.283+rnd(-.06,.06),r=rnd(2600,4400),h=rnd(300,1000),m=new THREE.Mesh(new THREE.ConeGeometry(h*rnd(.9,1.5),h,5+(i%3)),mm);m.position.set(Math.cos(a)*r,h/2-5,Math.sin(a)*r);m.rotation.y=rnd(0,6);land.add(m)}
   const hm=new THREE.MeshStandardMaterial({color:0xb9bec7,metalness:.45,roughness:.45});
-  const hg=new THREE.Mesh(new THREE.BoxGeometry(100,60,120),hm);hg.position.set(-180,30,-10);land.add(hg);
-  const hroof=new THREE.Mesh(new THREE.CylinderGeometry(50,50,120,28),hm);hroof.rotation.x=Math.PI/2;hroof.position.set(-180,60,-10);land.add(hroof);
-  const door=new THREE.Mesh(new THREE.PlaneGeometry(50,40),new THREE.MeshBasicMaterial({color:0x0c141c}));door.rotation.y=Math.PI/2;door.position.set(-129.8,20,-10);land.add(door);
-  const strip=new THREE.Mesh(new THREE.BoxGeometry(1,2,50),new THREE.MeshBasicMaterial({color:0x9be7ff}));strip.position.set(-129.5,42,-10);land.add(strip);
-  const beacon=glow(0xff3b3b,26);beacon.position.set(-180,92,-10);land.add(beacon);IX.beacon=beacon;
+  const hg=new THREE.Mesh(new THREE.BoxGeometry(100,60,120),hm);hg.position.set(165,30,-150);land.add(hg);
+  const hroof=new THREE.Mesh(new THREE.CylinderGeometry(50,50,120,28),hm);hroof.rotation.x=Math.PI/2;hroof.position.set(165,60,-150);land.add(hroof);
+  const door=new THREE.Mesh(new THREE.PlaneGeometry(50,40),new THREE.MeshBasicMaterial({color:0x0c141c}));door.rotation.y=-Math.PI/2;door.position.set(114.8,20,-150);land.add(door);
+  const strip=new THREE.Mesh(new THREE.BoxGeometry(1,2,50),new THREE.MeshBasicMaterial({color:0x9be7ff}));strip.position.set(114.5,42,-150);land.add(strip);
+  const beacon=glow(0xff3b3b,26);beacon.position.set(165,92,-150);land.add(beacon);IX.beacon=beacon;
   const tm=new THREE.MeshStandardMaterial({color:0xc6463b,metalness:.5,roughness:.5});
   for(const[dx,dz]of[[-6,-6],[6,-6],[-6,6],[6,6]]){const post=new THREE.Mesh(new THREE.BoxGeometry(2,130,2),tm);post.position.set(80+dx,65,-40+dz);land.add(post)}
   for(let y=10;y<130;y+=18){const b1=new THREE.Mesh(new THREE.BoxGeometry(14,1.2,1.2),tm);b1.position.set(80,y,-46);land.add(b1);const b2=b1.clone();b2.position.z=-34;land.add(b2)}
   const arm=new THREE.Mesh(new THREE.BoxGeometry(46,3,3),tm);arm.position.set(57,48,-40);land.add(arm);
   const tl=glow(0xff3b3b,22);tl.position.set(80,134,-40);land.add(tl);IX.towerLight=tl;
   const lm=new THREE.MeshStandardMaterial({color:0xdfe3ea,metalness:.6,roughness:.3});
-  for(const dz of[-3,3]){const rail=new THREE.Mesh(new THREE.BoxGeometry(.8,32,.8),lm);rail.position.set(30,16,-16+dz);land.add(rail)}
-  for(let y=2;y<32;y+=3.2){const rung=new THREE.Mesh(new THREE.BoxGeometry(.6,.5,6),lm);rung.position.set(30,y,-16);land.add(rung)}
+  const lad=new THREE.Group();lad.position.set(33.5,0,-22);lad.rotation.z=.55;land.add(lad);
+  for(const dz of[-3,3]){const rail=new THREE.Mesh(new THREE.BoxGeometry(.8,31.5,.8),lm);rail.position.set(0,15.75,dz);lad.add(rail)}
+  for(let y=2;y<31;y+=3){const rung=new THREE.Mesh(new THREE.BoxGeometry(.6,.5,6),lm);rung.position.set(0,y,0);lad.add(rung)}
+  const lfoot=new THREE.Mesh(new THREE.BoxGeometry(5,.6,9),lm);lfoot.position.set(33.5,.3,-22);land.add(lfoot);
   // nave (cópia da nave do jogo, em escala de cena)
   const sb=body.clone(true);sb.rotation.set(0,0,0);sb.position.set(0,0,0);sb.scale.setScalar(2);
   const sh=new THREE.Group();sh.add(sb);IS.add(sh);IX.ship=sh;IX.flames=[];IX.engs=[];
@@ -944,7 +1006,7 @@ function buildIntro(){
 }
 function introReset(){
   const p=IX.pilot;IS.attach(p.P);snapPose(p,POSE.stand());p.thumb.quaternion.copy(p.thumbBase);p.thumb.position.copy(p.thumbPos);
-  p.P.position.set(-128,0,-10);p.P.rotation.set(0,Math.PI/2,0);p.P.visible=true;
+  p.P.position.set(106,0,-150);p.P.rotation.set(0,0,0);p.body.rotation.x=0;p.P.visible=true;
   IX.ship.position.set(0,25,0);IX.ship.rotation.set(-Math.PI/2,0,0);IX.gear.forEach(g=>{g.visible=true;g.scale.set(1,1,1)});
   IX.canopy.position.set(0,6,9.5);IX.engLight.intensity=0;IX.cabLight.intensity=0;setFlames(0);
   IX.land.visible=true;IX.clouds.forEach(c=>c.visible=true);IX.earth.visible=false;IX.sunS.visible=false;
@@ -969,50 +1031,56 @@ function skyAt(alt){const f=Math.min(1,alt/9000),c=IX.sky.clone();return f<.45?c
 function introUpdate(dt){
   const T=(INTRO.t+=dt),p=IX.pilot,sh=IX.ship,S0=sh.position,cp=new THREE.Vector3(),lk=new THREE.Vector3();let shake=0,pose=null,camK=2.6;
   IX.beacon.material.opacity=IX.towerLight.material.opacity=(T%1)<.5?1:.2;
-  if(T<2.4){cap(0);const a=-.35+T*.09;cp.set(Math.cos(a)*300,90-T*12,Math.sin(a)*300+40);lk.set(-20,22,-10);p.P.visible=false;camK=50}
-  else if(T<6){cap(1);p.P.visible=true;const k=(T-2.4)/3.6,a=new THREE.Vector3(-126,0,-10),b=new THREE.Vector3(27,0,-16);
-    p.P.position.lerpVectors(a,b,k);p.P.rotation.y=Math.atan2(b.x-a.x,b.z-a.z);pose=poseWalk(p,dt,9.5);
+  const yTop=x=>25.2+11.8*Math.sqrt(Math.max(0,1-(x/16.8)**2)),LA=.55,lad=s=>[33.5-31.5*Math.sin(LA)*s+.94,31.5*Math.cos(LA)*s+.57];let lean=0;
+  if(T<2.4){cap(0);const a=-.35+T*.09;cp.set(Math.cos(a)*300,90-T*12,Math.sin(a)*300+40);lk.set(20,22,-40);p.P.visible=false;camK=50}
+  else if(T<7){cap(1);p.P.visible=true;const k=(T-2.4)/4.6,a=new THREE.Vector3(106,0,-150),b=new THREE.Vector3(34.4,0,-22),dir=b.clone().sub(a).normalize(),side=new THREE.Vector3(dir.z,0,-dir.x);
+    p.P.position.lerpVectors(a,b,k);p.P.rotation.y=Math.atan2(dir.x,dir.z);pose=poseWalk(p,dt,9.5);
     if(Math.floor(p.ph/Math.PI)!==IX.lastStep){IX.lastStep=Math.floor(p.ph/Math.PI);noise(.05,.05,900,'lowpass')}
-    const near=1-sstep(.25,.6,k);cp.set(p.P.position.x+(-50+32*near),30-14*near,p.P.position.z-95+123*near);lk.set(p.P.position.x+30-24*near,8+2*near,p.P.position.z+2*near);camK=2.6}
-  else if(T<8.6){cap(2);const k=(T-6)/2.6;if(k<.12){p.P.rotation.y+=(-Math.PI/2-p.P.rotation.y)*Math.min(1,dt*10);pose=POSE.stand()}else pose=poseClimb(p,dt);
-    p.P.position.set(28,sstep(.1,1,k)*29.5,-16);cp.set(96,50+k*8,30);lk.set(24,12+k*24,-17)}
-  else if(T<9.6){const k=sstep(0,1,(T-8.6)/1);p.P.position.set(28-18*k,29.5+1.6*Math.sin(k*Math.PI)+1*k,-16-4*k);p.P.rotation.y=-Math.PI/2;
-    pose=k<.15?POSE.crouch():poseWalk(p,dt,7);cp.set(66,52,26);lk.set(12,33,-18)}
-  else if(T<10.7){const k=sstep(0,1,(T-9.6)/1.1);p.P.position.set(10-10*k,31.1-(31.1-23.5)*k,-20-2*k);p.P.rotation.y=-Math.PI/2+(-Math.PI/2)*k;
-    pose=k<.55?POSE.crouch():POSE.seat();cp.set(54,50,-6);lk.set(2,32,-21)}
-  else if(T<11.8){cap(3);if(p.P.parent!==sh){p.P.position.set(0,23.5,-22);p.P.rotation.set(0,Math.PI,0);sh.attach(p.P)}pose=POSE.seat();
-    const k=sstep(0,1,(T-10.7)/1.1);IX.canopy.position.set(0,11-5*(1-k),4.5+5*(1-k));cp.set(40,44,-66);lk.set(0,33,-22)}
-  else if(T<13.3){cap(4);const k=(T-11.8)/1.5;IX.canopy.position.set(0,11,4.5);setFlames(8+k*48,0xffb05a);IX.engLight.intensity=k*3.2;
+    const near=1-sstep(.3,.65,k),P0=p.P.position;
+    const cNear=P0.clone().addScaledVector(dir,30).addScaledVector(side,8).add(new THREE.Vector3(0,13,0)),cFar=P0.clone().add(new THREE.Vector3(70,34,30));
+    cp.copy(cFar).lerp(cNear,near);lk.copy(P0.clone().add(new THREE.Vector3(-20,10,-4))).lerp(P0.clone().add(new THREE.Vector3(0,9,0)),near);camK=2.6}
+  else if(T<9.6){cap(2);const k=(T-7)/2.6;
+    if(k<.12){p.P.rotation.y+=(-Math.PI/2-p.P.rotation.y)*Math.min(1,dt*10);pose=POSE.stand()}else{p.P.rotation.y=-Math.PI/2;pose=poseClimb(p,dt)}
+    const s=.02+sstep(.1,1,k)*.76,[fx,fy]=lad(s);p.P.position.set(fx,k<.1?0:fy,-22);lean=LA*sstep(.05,.15,k);
+    cp.set(58,34+k*10,-86);lk.set(26,12+k*16,-22)}
+  else if(T<10.5){const k=sstep(0,1,(T-9.6)/.9),[x0,y0]=lad(.78),x1=13,y1=yTop(13);p.P.rotation.y=-Math.PI/2;
+    p.P.position.set(x0+(x1-x0)*k,y0+(y1-y0)*sstep(0,.8,k),-22);lean=LA*(1-k)+.15*k;pose=POSE.crouch();cp.set(66,50,-62);lk.set(14,30,-22)}
+  else if(T<11.4){const k=(T-10.5)/.9,x=13-8.5*k;p.P.position.set(x,yTop(x),-22);p.P.rotation.y=-Math.PI/2;pose=poseWalk(p,dt,7);cp.set(60,56,-64);lk.set(8,34,-22)}
+  else if(T<12.5){const k=sstep(0,1,(T-11.4)/1.1),x=4.5*(1-k);p.P.position.set(x,yTop(4.5)+(24.8-yTop(4.5))*sstep(.3,1,k)+Math.sin(k*Math.PI)*1.2,-22);
+    p.P.rotation.y=-Math.PI/2+(-Math.PI/2)*sstep(0,.5,k);pose=k<.55?POSE.crouch():POSE.seat();cp.set(30,60,-74);lk.set(0,36,-22)}
+  else if(T<13.6){cap(3);if(p.P.parent!==sh){p.P.position.set(0,24.8,-22);p.P.rotation.set(0,Math.PI,0);sh.attach(p.P)}pose=POSE.seat();
+    const k=sstep(0,1,(T-12.5)/1.1);IX.canopy.position.set(0,11-5*(1-k),4.5+5*(1-k));cp.set(40,46,-66);lk.set(0,35,-22)}
+  else if(T<15.1){cap(4);const k=(T-13.6)/1.5;IX.canopy.position.set(0,11,4.5);setFlames(8+k*48,0xffb05a);IX.engLight.intensity=k*3.2;
     IX.dust.material.opacity=Math.min(.75,k*1.2);shake=k*2.2;cp.set(180,26,160);lk.set(0,28,-10);camK=1.8}
-  else if(T<15.5){cap(5);const k=(T-13.3)/2.2;sh.position.y=25+k*k*190;IX.gear.forEach(g=>{g.scale.set(1,Math.max(.02,1-k*1.6),1);g.visible=k<.62});
+  else if(T<17.3){cap(5);const k=(T-15.1)/2.2;sh.position.y=25+k*k*190;IX.gear.forEach(g=>{g.scale.set(1,Math.max(.02,1-k*1.6),1);g.visible=k<.62});
     sh.rotation.x=-Math.PI/2+sstep(.4,1,k)*Math.PI/2;setFlames(60+k*30,0xffb05a);IX.engLight.intensity=3.2;IX.dust.material.opacity=.75*(1-k*.6);shake=2.6-k*1.2;
     cp.set(150,12+k*40,175);lk.copy(S0);camK=2.2}
-  else if(T<19){cap(6);const k=(T-15.5)/3.5;sh.rotation.x=0;S0.set(0,215+Math.pow(k,2.1)*11800,0);setFlames(95,0xffd07a);IX.dust.material.opacity=0;shake=1.4;
+  else if(T<20.8){cap(6);const k=(T-17.3)/3.5;sh.rotation.x=0;S0.set(0,215+Math.pow(k,2.1)*11800,0);setFlames(95,0xffd07a);IX.dust.material.opacity=0;shake=1.4;
     cp.set(S0.x+80,S0.y-190,S0.z+210);lk.set(S0.x,S0.y+50,S0.z);camK=2}
-  else if(T<23){cap(7);const k=(T-19)/4,e=1-Math.pow(1-k,2.2);S0.set(0,12015+e*28000,0);setFlames(95-k*60,0xffd07a);
+  else if(T<24.8){cap(7);const k=(T-20.8)/4,e=1-Math.pow(1-k,2.2);S0.set(0,12015+e*28000,0);setFlames(95-k*60,0xffd07a);
     sh.rotation.x=-sstep(.72,1,k)*Math.PI/2;IX.earthMesh.rotation.y+=dt*.02;
     cp.set(S0.x+60,S0.y+250,S0.z+130);lk.set(S0.x,S0.y-420,S0.z-30);camK=1.2}
-  else if(T<26.6){cap(8);const kk=T-23;sh.rotation.x=-Math.PI/2;S0.z-=30*dt;IX.earthMesh.rotation.y+=dt*.01;setFlames(22,0x9be7ff);IX.engLight.intensity=1;
-    IX.cabLight.intensity=.5;cp.set(S0.x-5,S0.y+19,S0.z-41);lk.set(S0.x+1,S0.y+15.5,S0.z-22);camK=1.6;
+  else if(T<28.4){cap(8);const kk=T-24.8;sh.rotation.x=-Math.PI/2;S0.z-=30*dt;IX.earthMesh.rotation.y+=dt*.01;setFlames(22,0x9be7ff);IX.engLight.intensity=1;
+    IX.cabLight.intensity=.5;cp.set(S0.x-5,S0.y+23,S0.z-41);lk.set(S0.x+1,S0.y+15.5,S0.z-22);camK=1.6;
     pose=kk>1.9?POSE.thumb():POSE.seat();pose.hy=Math.sin(kk*2)*.25*(1-sstep(1.5,1.9,kk));
     if(kk>1.9){const q=new THREE.Quaternion();p.hand.getWorldQuaternion(q);q.invert();p.thumb.quaternion.copy(q);p.thumb.position.set(0,.15,.1).add(new THREE.Vector3(0,.3,0).applyQuaternion(q));
       if(!IX.thumbDone){IX.thumbDone=true;$('cbub').classList.add('on');tone(660,.12,'triangle',.08,990);
         if(!muted)try{const u=new SpeechSynthesisUtterance('Vamos lá!');u.lang='pt-BR';u.rate=1.05;u.pitch=.9;speechSynthesis.cancel();speechSynthesis.speak(u)}catch(e){}}}}
-  else if(T<28.1){cap(9);$('cbub').classList.remove('on');const k=(T-26.6)/1.5;S0.z-=(200+k*k*26000)*dt;setFlames(40+k*80,0x9be7ff);pose=POSE.seat();
+  else if(T<29.9){cap(9);$('cbub').classList.remove('on');const k=(T-28.4)/1.5;S0.z-=(200+k*k*26000)*dt;setFlames(40+k*80,0x9be7ff);pose=POSE.seat();
     cp.set(S0.x,S0.y+32,S0.z+150-k*60);lk.set(S0.x,S0.y+8,S0.z-200);camK=4;INTRO.warp=k;INTRO.ab=k*.03;
     const L=IX.lp,len=40+k*k*2600;IX.warpLines.material.opacity=Math.min(1,k*2);
     IX.lseed.forEach((s,i)=>{s[2]+=(900+k*16000)*dt;if(s[2]>-30)s[2]-=6000;L[i*6]=L[i*6+3]=s[0];L[i*6+1]=L[i*6+4]=s[1];L[i*6+2]=s[2];L[i*6+5]=s[2]-len});
     IX.warpLines.geometry.attributes.position.needsUpdate=true;const fd=$('cfade');fd.classList.add('white');fd.classList.toggle('on',k>.82)}
   else{finishIntro();return}
-  if(pose)applyPose(p,pose,dt);
+  if(pose)applyPose(p,pose,dt);p.body.rotation.x+=(lean-p.body.rotation.x)*Math.min(1,dt*10);
   // céu, nuvens e a Terra conforme a altitude (sem cortes)
-  if(T>=13.3){const alt=S0.y,col=skyAt(alt);IS.background.copy(col);
+  if(T>=15.1){const alt=S0.y,col=skyAt(alt);IS.background.copy(col);
     if(IS.fog){IS.fog.color.copy(col);IS.fog.far=6500+alt*1.6}
     IX.stars.material.opacity=Math.min(1,Math.max(0,(alt-2500)/5500));
     if(alt>2900&&IX.land.visible){IX.land.visible=false;IX.earth.visible=true;IX.sunS.visible=true}
     if(alt>3800&&IS.fog)IS.fog=null;
     if(alt>7000)IX.clouds.forEach(c=>c.visible=false)}
-  if(T>=11.8&&T<15.5){for(let i=0;i<IX.dp.length/3;i++){IX.dp[i*3]+=IX.dv[i*2]*dt;IX.dp[i*3+2]+=IX.dv[i*2+1]*dt;IX.dp[i*3+1]+=dt*6}IX.dust.geometry.attributes.position.needsUpdate=true}
+  if(T>=13.6&&T<17.3){for(let i=0;i<IX.dp.length/3;i++){IX.dp[i*3]+=IX.dv[i*2]*dt;IX.dp[i*3+2]+=IX.dv[i*2+1]*dt;IX.dp[i*3+1]+=dt*6}IX.dust.geometry.attributes.position.needsUpdate=true}
   // câmera relativa à nave, deslizando entre os enquadramentos
   const oP=cp.clone().sub(S0),oL=lk.clone().sub(S0);
   if(!INTRO.camInit){INTRO.offP.copy(oP);INTRO.offL.copy(oL);INTRO.camInit=true}
