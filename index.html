@@ -74,6 +74,12 @@ h1 span{color:var(--ice)}
 .seg button{min-height:46px;border-radius:10px;border:1px solid var(--line);background:#ffffff08;color:var(--ink);font:600 16px "Chakra Petch",sans-serif;cursor:pointer;padding:4px}
 .seg button small{display:block;font-size:13px;color:var(--muted);font-weight:400}
 .seg button[aria-pressed=true]{border-color:var(--ice);background:#9be7ff1f;box-shadow:inset 0 0 0 1px var(--ice)}
+.tog{display:flex;align-items:center;gap:12px;margin:0 0 14px;padding:10px 12px;border:1px solid var(--line);border-radius:12px;background:#ffffff08;cursor:pointer;min-height:48px}
+.tog input{appearance:none;flex:none;width:46px;height:26px;border-radius:99px;background:#ffffff1f;position:relative;cursor:pointer;transition:background .2s;margin:0}
+.tog input::after{content:'';position:absolute;top:3px;left:3px;width:20px;height:20px;border-radius:50%;background:#fff;transition:transform .2s}
+.tog input:checked{background:var(--ice)}.tog input:checked::after{transform:translateX(20px)}
+.tog input:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
+.tog b{display:block;font-weight:700}.tog small{display:block;color:var(--muted);font-size:13px}
 .note{font-size:14px;border-left:3px solid var(--gold);padding:4px 10px;margin:0 0 14px;color:var(--ink);background:#ffc93c12;border-radius:0 8px 8px 0}
 .go{min-height:50px;width:100%;border:0;border-radius:12px;background:var(--ice);color:#0a0509;font:700 20px "Chakra Petch",sans-serif;cursor:pointer;box-shadow:0 0 24px #9be7ff55}
 .go:hover{filter:brightness(1.08)}
@@ -148,6 +154,7 @@ kbd{font:600 13px "Chakra Petch",sans-serif;border:1px solid var(--line);border-
 .spd b{font:700 18px "Chakra Petch",sans-serif;color:var(--ink);font-variant-numeric:tabular-nums;white-space:nowrap;min-width:9ch;text-align:right}
 @media(max-width:700px),(max-height:520px){.kwrap{display:none}}
 @media(max-height:760px){.top p{display:none}}
+@media(max-height:900px){#pStart .box>p:not(#noGL),#pStart .help{display:none}#pStart .box h2{margin-bottom:10px}#pStart .seg{margin-bottom:10px}#pStart .tog{margin-bottom:10px}#pStart .jt{margin-bottom:12px}}
 @media(prefers-reduced-motion:reduce){.kbd.fever,.k.nx{animation:none}}
 .kg{position:absolute;top:12px;right:12px;z-index:3;background:#1c0409e6;border:2px solid var(--gold);border-radius:12px;padding:4px 14px;text-align:center;opacity:0;transform:scale(.6);transition:opacity .3s,transform .3s cubic-bezier(.2,1.6,.4,1)}
 .kg small{display:block;font-size:12px;color:var(--gold);letter-spacing:2px;font-weight:700}
@@ -169,7 +176,7 @@ kbd{font:600 13px "Chakra Petch",sans-serif;border:1px solid var(--line);border-
 </head>
 <body>
 <div class="wrap">
-  <div class="top"><div><h1>Type<span>Away</span></h1><p>Digite no ritmo: quanto mais rápido e sem erros, maior o multiplicador. Acentos contam.</p></div>
+  <div class="top"><div><h1>Type<span>Away</span></h1><p>Digite no ritmo: quanto mais rápido e sem erros, maior o multiplicador.</p></div>
 <div class="bar">
     <button id="bMusic">Música: ligada</button>
     <button id="bSound">Som: ligado</button>
@@ -219,7 +226,7 @@ kbd{font:600 13px "Chakra Petch",sans-serif;border:1px solid var(--line);border-
           <button data-v="1">Piloto<small>3 escudos</small></button>
           <button data-v="2">Ás<small>2 escudos</small></button>
         </div>
-        <div class="note">Acentos são obrigatórios: <b>á, ã, ç, é, ñ</b> são letras diferentes de a, c, e, n.</div>
+        <label class="tog"><input type="checkbox" id="acc"><span><b>Exigir acentos</b><small id="accTxt">á, ã, ç, é, ñ são letras diferentes de a, c, e, n</small></span></label>
         <div class="lbl">Ritmo (tempo entre teclas certas)</div>
         <div class="jt"><span><b class="j-p">PERFEITO</b> até 0,15 s</span><span><b class="j-o">ÓTIMO</b> até 0,23 s</span><span><b class="j-b">BOM</b> até 0,38 s</span><span><b class="j-l">LENTO</b> acima</span></div>
         <div class="help">
@@ -315,12 +322,16 @@ const DIFF=[{name:'Cadete',spd:.8,rate:.8,shields:4},{name:'Piloto',spd:1.05,rat
 const TIERS=[{h:0,m:1,c:'#9be7ff',n:'x1'},{h:15,m:2,c:'#5cf2c8',n:'x2'},{h:35,m:3,c:'#ffe36e',n:'x3'},{h:55,m:4,c:'#ff9f43',n:'x4'},{h:75,m:6,c:'#ff4fd8',n:'x6'},{h:92,m:8,c:'#ffffff',n:'x8 FEVER'}];
 const JUDGE=[{max:.15,n:'PERFEITO',c:'j-p',heat:7,pts:3},{max:.23,n:'ÓTIMO',c:'j-o',heat:4.5,pts:2},{max:.38,n:'BOM',c:'j-b',heat:2.2,pts:1},{max:1e9,n:'LENTO',c:'j-l',heat:0,pts:.5}];
 let lang=store.get('tecla-lang')||'pt',diff=+(store.get('tecla-dif')||1);
-const recKey=()=>`tecla2-rec-${lang}-${diff}`;
+let accents=store.get('tecla-acc')!=='0';
+const norm=w=>w.normalize('NFD').replace(/[\u0300-\u036f]/g,'');
+const recKey=()=>`tecla2-rec-${lang}-${diff}${accents?'':'-sa'}`;
 function seg(id,val,fn){const el=$(id);const set=v=>el.querySelectorAll('button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.v==String(v)));set(val);
   el.addEventListener('click',e=>{const b=e.target.closest('button');if(b){fn(b.dataset.v);set(b.dataset.v);showRec()}})}
 function showRec(){$('recStart').textContent=fmt(+(store.get(recKey())||0))}
 seg('sLang',lang,v=>{lang=v;store.set('tecla-lang',v)});
 seg('sDiff',diff,v=>{diff=+v;store.set('tecla-dif',v)});
+{const a=document.getElementById('acc'),t=document.getElementById('accTxt');const sync=()=>{t.textContent=accents?'á, ã, ç, é, ñ são letras diferentes de a, c, e, n':'desligado: digite as palavras sem acento (ç vira c, ñ vira n)'};
+ a.checked=accents;sync();a.addEventListener('change',()=>{accents=a.checked;store.set('tecla-acc',accents?'1':'0');sync();showRec()})}
 showRec();
 
 // ================= ÁUDIO (sintetizado) =================
@@ -541,7 +552,7 @@ const ringGeo=new THREE.TorusGeometry(80,3,8,64),planeGeo=new THREE.PlaneGeometr
 function dispose(o){scene.remove(o);o.traverse(c=>{if(c.material)c.material.dispose()})}
 
 let S=null;
-function fresh(){return{lang,enemies:[],fx:[],bolts:[],timers:[],corpses:[],pw:{duplo:0,lento:0,ouro:0},ufoT:9,target:null,pts:0,wave:0,queue:[],spawnT:0,between:2,shields:DIFF[diff].shields,emp:1,
+function fresh(){return{lang,accents,enemies:[],fx:[],bolts:[],timers:[],corpses:[],pw:{duplo:0,lento:0,ouro:0},ufoT:9,target:null,pts:0,wave:0,queue:[],spawnT:0,between:2,shields:DIFF[diff].shields,emp:1,
   combo:0,maxCombo:0,perf:0,keys:0,hits:0,kills:0,waveKeys:0,waveHits:0,time:0,typeTime:0,playing:true,paused:false,
   heat:0,tier:0,fever:false,speed:.1,lastKey:0,shake:0,ab:0,warp:0,punch:0,pulse:0,cometT:3}}
 
@@ -549,7 +560,7 @@ const low=w=>w.toLocaleLowerCase('pt-BR');
 function usedFirst(){return new Set(S.enemies.filter(e=>!e.dead).map(e=>e.disp[0]))}
 function pick(type){
   const L=WORDS[S.lang],w=S.wave,used=usedFirst();
-  if(type==='missile'){const pool=Math.random()<.6&&L.accent?L.accent:L.letters;for(let i=0;i<30;i++){const ch=pool[Math.random()*pool.length|0];if(!used.has(ch))return ch}return pool[0]}
+  if(type==='missile'){const pool=S.accents?(Math.random()<.6&&L.accent?L.accent:L.letters):[...new Set(norm(L.letters))].join('');for(let i=0;i<30;i++){const ch=pool[Math.random()*pool.length|0];if(!used.has(ch))return ch}return pool[0]}
   let src=L.main,min,max;
   if(type==='mini'){src=L.short;min=1;max=4}
   else if(type==='fast'){min=3;max=6}
@@ -558,7 +569,7 @@ function pick(type){
   else if(type==='ufo'){min=5;max=9}
   else{min=Math.min(3+Math.floor(w/2),7);max=Math.min(6+w,12)}
   let pool=src.filter(x=>x.length>=min&&x.length<=max);if(!pool.length)pool=src;
-  let word;for(let i=0;i<25;i++){word=low(pool[Math.random()*pool.length|0]);if(!used.has(word[0]))break}
+  let word;for(let i=0;i<25;i++){word=low(pool[Math.random()*pool.length|0]);if(!S.accents)word=norm(word);if(!used.has(word[0]))break}
   return word;
 }
 function spawn(type,x,y){
@@ -725,7 +736,7 @@ function startWave(){
 // ================= DIGITAÇÃO =================
 function key(ch){
   if(!S||!S.playing||S.paused)return;
-  ch=low(ch);S.keys++;S.waveKeys++;const kids=keysFor(ch);
+  ch=low(ch);if(!S.accents)ch=norm(ch);S.keys++;S.waveKeys++;const kids=keysFor(ch);
   if(!S.target){
     const sx=ship.position.x,sy=ship.position.y,c=S.enemies.filter(e=>!e.dead&&e.disp[0]===ch&&e.y<H/2+10);
     if(!c.length){miss(null,kids);return}
@@ -908,7 +919,7 @@ function over(){
   setTimeout(()=>{
     clearAll();
     $('oT').textContent=rec&&S.pts>0?'Novo recorde!':'Nave destruída';
-    $('oS').textContent=`${({pt:'Português',en:'English',es:'Español'})[S.lang]} · ${DIFF[diff].name} · caiu na onda ${S.wave}.`;
+    $('oS').textContent=`${({pt:'Português',en:'English',es:'Español'})[S.lang]} · ${DIFF[diff].name}${S.accents?'':' · sem acentos'} · caiu na onda ${S.wave}.`;
     $('rPts').textContent=fmt(S.pts);$('rWave').textContent=S.wave;$('rWpm').textContent=S.wpm;$('rAcc').textContent=S.acc+'%';
     $('rCombo').textContent=S.maxCombo;$('rPerf').textContent=S.perf;$('recOver').textContent=fmt(Math.max(best,S.pts));showRec();
     sign();$('pOver').hidden=false;$('pOver').scrollTop=0;$('bAgain').focus({preventScroll:true});

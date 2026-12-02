@@ -7,7 +7,7 @@ Jogo de digitação espacial em WebGL, no estilo ZType: cada letra certa é um d
 ## Recursos
 
 - Palavras em **português, inglês e espanhol** (escolha antes de começar)
-- **Acentos obrigatórios**: á, ã, ç, é, ñ contam como letras diferentes
+- **Acentos opcionais**: ligados, á, ã, ç, é, ñ contam como letras diferentes; desligados, as palavras aparecem sem acento (recorde separado por modo)
 - **Ritmo estilo jogo de dança**: cada tecla recebe PERFEITO, ÓTIMO, BOM ou LENTO, e a velocidade enche o multiplicador até **x8 FEVER**
 - Música sintetizada que acelera com o multiplicador
 - Teclado mecânico 3D na tela que acende a tecla pressionada e mostra a próxima
