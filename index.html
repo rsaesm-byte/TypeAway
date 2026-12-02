@@ -94,7 +94,7 @@ button:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
 .jt b{font-weight:700}
 kbd{font:600 13px "Chakra Petch",sans-serif;border:1px solid var(--line);border-bottom-width:3px;border-radius:5px;padding:0 6px;color:var(--ink);background:#ffffff0d;white-space:nowrap}
 .bar{display:flex;flex-wrap:wrap;gap:6px;justify-content:flex-end}
-.bar button{min-height:40px;padding:0 14px;border-radius:10px;border:1px solid var(--line);background:#ffffff08;color:var(--ink);font:600 15px "Chakra Petch",sans-serif;cursor:pointer}
+.bar button{min-height:40px;padding:0 14px;display:inline-flex;align-items:center;gap:8px;border-radius:10px;border:1px solid var(--line);background:#ffffff08;color:var(--ink);font:600 15px "Chakra Petch",sans-serif;cursor:pointer}
 /* Tela de derrota */
 .over .box{width:min(640px,100%)}
 .sign{perspective:700px;text-align:center;margin:0 0 14px}
@@ -180,6 +180,15 @@ kbd{font:600 13px "Chakra Petch",sans-serif;border:1px solid var(--line);border-
 .cskip{pointer-events:auto;position:absolute;right:16px;bottom:calc(9% + 12px);z-index:4;min-height:40px;padding:0 16px;border-radius:10px;border:1px solid #ffffff55;background:#000000a0;color:#fff;font:600 14px "Chakra Petch",sans-serif;cursor:pointer}
 #game.intro .hud,#game.intro .heat,#game.intro .bot,#game.intro #labels,#game.intro .judge,#game.intro .pw,#game.intro .toast{visibility:hidden}
 .over.modeA .sign,.over.modeA .fwrap{display:none}
+#bHome{padding-left:6px}
+.et{width:36px;height:36px;margin:-4px 0;flex:none;overflow:visible}
+.et .smk{fill:none;stroke:#cfd0d8;stroke-width:1.6;stroke-linecap:round;opacity:0;transform-box:fill-box;transform-origin:50% 100%;animation:smoke 2.6s ease-in-out infinite}
+.et .s2{animation-delay:1.3s}
+.et .ember{animation:ember 1.8s ease-in-out infinite}
+#bHome:hover .et{transform:rotate(-6deg)}
+@keyframes smoke{0%{opacity:0;transform:translate(0,5px) scale(.8)}30%{opacity:.9}100%{opacity:0;transform:translate(3px,-6px) scale(1.15)}}
+@keyframes ember{50%{fill:#ffb03b}}
+@media(prefers-reduced-motion:reduce){.et .smk{animation:none;opacity:.7}.et .ember{animation:none}}
 #inp{position:absolute;left:0;bottom:0;width:1px;height:1px;opacity:0;font-size:16px;border:0;padding:0}
 @media(max-width:980px){.heat{top:104px}.judge{top:62%}}
 @media(max-width:600px){.hud{padding:8px 10px}.hud .g{gap:10px}.hud b{font-size:18px}.heat{top:96px}.lb{font-size:16px}.lb.boss{font-size:20px}.bot{display:none}.res b{font-size:19px}}
@@ -190,6 +199,18 @@ kbd{font:600 13px "Chakra Petch",sans-serif;border:1px solid var(--line);border-
 <div class="wrap">
   <div class="top"><div><h1>Type<span>Away</span></h1><p>Digite no ritmo: quanto mais rápido e sem erros, maior o multiplicador.</p></div>
 <div class="bar">
+    <button id="bHome" title="Voltar ao início"><svg class="et" viewBox="0 0 48 48" aria-hidden="true">
+      <path class="smk s1" d="M38.5 22c-2.5-2.5 2.5-4.5 0-7s2.5-4.5 0-7"/><path class="smk s2" d="M41.5 23c-2.5-2.5 2.5-4.5 0-7s2.5-4 0-6.5"/>
+      <path d="M7 48c0-8.5 6.5-13 17-13s17 4.5 17 13z" fill="#202026"/><path d="M24 36l-6 6 4 6h4l4-6z" fill="#3a3a44"/>
+      <path d="M19.5 35.5l3 9M28.5 35.5l-3 9" stroke="#a5abb4" stroke-width="1.1"/><rect x="20.8" y="43" width="6.4" height="5" rx=".6" fill="#ececec"/>
+      <path d="M24 10c-8 0-12.5 4.6-12.5 10.6 0 7.2 6.2 13 12.5 14 6.3-1 12.5-6.8 12.5-14C36.5 14.6 32 10 24 10z" fill="#7ddc2c"/>
+      <ellipse cx="18.6" cy="21.4" rx="4.3" ry="2.6" transform="rotate(28 18.6 21.4)" fill="#0e0e10"/><ellipse cx="29.4" cy="21.4" rx="4.3" ry="2.6" transform="rotate(-28 29.4 21.4)" fill="#0e0e10"/>
+      <path d="M20.3 29.2q3.7 2.3 7.6 0" stroke="#2f5d12" stroke-width="1.2" fill="none" stroke-linecap="round"/>
+      <rect x="27.4" y="28.3" width="10.5" height="1.9" rx=".9" fill="#f5f5f5" transform="rotate(-14 27.4 29.2)"/><circle class="ember" cx="37.6" cy="26.7" r="1.3" fill="#ff2f4a"/>
+      <path d="M10.6 16.5C11.3 9 17.2 5.6 24 5.6s12.7 3.4 13.3 10c-3.3-1.4-8.2-2.3-13.3-2.3s-10 .9-13.4 3.2z" fill="#1b1b1f"/>
+      <path d="M23 14.4c6.8-.3 12.6.9 16.6 3-1.3 1.9-4.6 2-8 1.4-3.2-.6-5.7-1.5-8.6-1.5z" fill="#0c0c0e"/>
+    </svg><span>Início</span></button>
+    <button id="bReload">Atualizar</button>
     <button id="bMusic">Música: ligada</button>
     <button id="bSound">Som: ligado</button>
     <button id="bFull">Tela cheia</button>
@@ -573,12 +594,8 @@ const flame=FLM(7,.85,0x9be7ff),flameCore=FLM(3,.9,0xffffff),sideFl=[FLM(4.5,.8,
  const canopy=new THREE.Mesh(new THREE.SphereGeometry(1,18,12),glass);canopy.scale.set(4.6,11,4.2);canopy.position.set(0,11,4.5);canopy.userData.tag='canopy';
  const hole=new THREE.Mesh(new THREE.CylinderGeometry(1,1,.3,40),new THREE.MeshStandardMaterial({color:0x07090c,roughness:1}));hole.scale.set(2.8,1,6.2);hole.rotation.x=Math.PI/2;hole.position.set(0,11,6);
  const hrim=new THREE.Mesh(new THREE.TorusGeometry(1,.1,8,48),new THREE.MeshStandardMaterial({color:0x3a404c,metalness:.7,roughness:.35}));hrim.scale.set(2.9,6.3,1);hrim.position.set(0,11,6.1);body.add(hole,hrim);
- {const tex=cvTex(512,256,(g,w,h)=>{const r=44;g.beginPath();g.moveTo(r,6);g.arcTo(w-6,6,w-6,h-6,r);g.arcTo(w-6,h-6,6,h-6,r);g.arcTo(6,h-6,6,6,r);g.arcTo(6,6,w-6,6,r);g.closePath();
-    g.fillStyle='#0b3d91';g.fill();g.save();g.clip();g.fillStyle='#d62828';g.fillRect(0,h-62,w,62);g.fillStyle='#f2f2f2';g.fillRect(0,h-74,w,12);g.restore();
-    g.lineWidth=12;g.strokeStyle='#f2f2f2';g.stroke();g.textAlign='center';g.textBaseline='middle';
-    g.fillStyle='#f2f2f2';g.font='900 86px "Chakra Petch",Arial,sans-serif';g.fillText('TI da Bahia',w/2,92);
-    g.fillStyle='#ffd23c';g.font='700 40px "Chakra Petch",Arial,sans-serif';g.fillText('INFRA TEAM',w/2,h-31)});
-  const d=new THREE.Vector3(-.5,.62,.6).normalize(),pt=new THREE.Vector3(4.6*d.x,11*d.y,4.2*d.z),n=new THREE.Vector3(d.x/4.6,d.y/11,d.z/4.2).normalize();
+ {const tex=stickerTex();
+  const d=new THREE.Vector3(-.55,.45,.75).normalize(),pt=new THREE.Vector3(4.6*d.x,11*d.y,4.2*d.z),n=new THREE.Vector3(d.x/4.6,d.y/11,d.z/4.2).normalize();
   const yA=new THREE.Vector3(0,0,1).addScaledVector(n,-n.z).normalize(),xA=new THREE.Vector3().crossVectors(yA,n);
   const stk=new THREE.Mesh(new THREE.PlaneGeometry(3.6,1.8),new THREE.MeshBasicMaterial({map:tex,transparent:true,polygonOffset:true,polygonOffsetFactor:-2,depthWrite:false}));
   stk.quaternion.setFromRotationMatrix(new THREE.Matrix4().makeBasis(xA,yA,n));stk.position.set(0,11,4.5).add(pt).addScaledVector(n,.35);stk.userData.tag='sticker';body.add(stk)}
@@ -595,6 +612,8 @@ const flame=FLM(7,.85,0x9be7ff),flameCore=FLM(3,.9,0xffffff),sideFl=[FLM(4.5,.8,
  const pl=new THREE.PointLight(0x9be7ff,1.4,420);pl.position.set(0,10,60);
  const halo=glow(0x9be7ff,130,.18);halo.userData.tag='halo';
  const shield=new THREE.Mesh(new THREE.IcosahedronGeometry(50,2),new THREE.MeshBasicMaterial({color:0x9be7ff,...ADD,opacity:0,wireframe:true}));shield.userData.tag='shield';
+ {const wm=new THREE.MeshBasicMaterial({map:stickerTex(),transparent:true,polygonOffset:true,polygonOffsetFactor:-2,depthWrite:false});
+  for(const sd of[-1,1]){const w=new THREE.Mesh(new THREE.PlaneGeometry(15,7.5),wm);w.position.set(sd*22.5,-12,3.4);w.userData.tag='wingSticker';body.add(w)}}
  body.add(hull,spine,canopy,wR,wL,sR,sL,nR,nL,rR,rL,cR,cL,tipR,tipL,eng,eR,eL,flame,flameCore,...sideFl,halo,shield);ship.add(pl);
  ship.userData={eng:[eng,eR,eL],halo,ac,pl,tips:[tipR,tipL],shield,recoil:0,muzzles:[[36,4],[-36,4]]}}
 scene.add(ship);
@@ -851,6 +870,11 @@ function emp(){
 const INTRO={on:false,t:0,ab:0,warp:0,done:null,phase:-1};
 const IX={};
 const sstep=(a,b,x)=>{const k=Math.min(1,Math.max(0,(x-a)/(b-a)));return k*k*(3-2*k)};
+function stickerTex(){return stickerTex.t||(stickerTex.t=cvTex(512,256,(g,w,h)=>{const r=44;g.beginPath();g.moveTo(r,6);g.arcTo(w-6,6,w-6,h-6,r);g.arcTo(w-6,h-6,6,h-6,r);g.arcTo(6,h-6,6,6,r);g.arcTo(6,6,w-6,6,r);g.closePath();
+    g.fillStyle='#0b3d91';g.fill();g.save();g.clip();g.fillStyle='#d62828';g.fillRect(0,h-62,w,62);g.fillStyle='#f2f2f2';g.fillRect(0,h-74,w,12);g.restore();
+    g.lineWidth=12;g.strokeStyle='#f2f2f2';g.stroke();g.textAlign='center';g.textBaseline='middle';
+    g.fillStyle='#f2f2f2';g.font='900 86px "Chakra Petch",Arial,sans-serif';g.fillText('TI da Bahia',w/2,92);
+    g.fillStyle='#ffd23c';g.font='700 40px "Chakra Petch",Arial,sans-serif';g.fillText('INFRA TEAM',w/2,h-31)}))}
 function cvTex(w,h,draw){const c=document.createElement('canvas');c.width=w;c.height=h;draw(c.getContext('2d'),w,h);return new THREE.CanvasTexture(c)}
 function texGrass(){const t=cvTex(256,256,(g)=>{g.fillStyle='#4f6e3c';g.fillRect(0,0,256,256);for(let i=0;i<2600;i++){g.fillStyle=`hsla(${rnd(80,115)},${rnd(25,45)}%,${rnd(20,42)}%,.6)`;g.fillRect(rnd(0,256),rnd(0,256),2,2)}});
   t.wrapS=t.wrapT=THREE.RepeatWrapping;t.repeat.set(90,90);return t}
@@ -1256,7 +1280,7 @@ function over(){
   S.playing=false;S.fever=false;hud();ship.visible=false;
   explode({x:ship.position.x,y:ship.position.y,t:{color:0x9be7ff,size:30}},true);
   const best=+(store.get(recKey())||0),rec=S.pts>best;if(rec)store.set(recKey(),Math.round(S.pts));
-  setTimeout(()=>{
+  const SS=S;setTimeout(()=>{if(S!==SS||SS.home)return;
     clearAll();
     const mA=S.mode==='A';$('pOver').classList.toggle('modeA',mA);
     $('oT').textContent=rec&&S.pts>0?'Novo recorde!':(mA?'Missão encerrada':'Nave destruída');
@@ -1293,6 +1317,13 @@ box.addEventListener('pointerdown',e=>{if(!e.target.closest('.panel')&&S&&S.play
 window.addEventListener('blur',()=>{if(S&&S.playing&&!S.paused)pause(true)});
 $('bStart').addEventListener('click',()=>{if(MODE==='A')playIntro(start);else start()});
 $('cskip').addEventListener('click',finishIntro);
+function goHome(){
+  if(INTRO.on){INTRO.done=null;finishIntro()}
+  if(S){S.home=true;S.playing=false;S.paused=false;clearAll();for(const f of S.fx){dispose(f.o);if(f.geo)f.geo.dispose()}S.fx=[]}
+  ship.visible=true;ship.rotation.z=0;morphId++;['pOver','pPause'].forEach(id=>$(id).hidden=true);$('pStart').hidden=false;$('bPause').textContent='Pausar';
+  heatEl.classList.remove('fever');document.documentElement.style.setProperty('--tier',TIERS[0].c);showRec();$('bStart').focus()}
+$('bHome').addEventListener('click',goHome);
+$('bReload').addEventListener('click',()=>{try{location.reload()}catch(e){}});
 $('bAgain').addEventListener('click',()=>{$('pOver').hidden=true;$('pStart').hidden=false;$('bStart').focus()});
 $('bResume').addEventListener('click',()=>pause(false));
 $('bPause').addEventListener('click',()=>{if(S&&S.playing)pause(!S.paused)});
