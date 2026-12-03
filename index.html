@@ -287,7 +287,7 @@ kbd{font:600 13px "Chakra Petch",sans-serif;border:1px solid var(--line);border-
     <div class="noel" id="noel" hidden><div class="nwrap"><div class="ntitle">NOVO RECORDE!</div><img src="noel.jpg" alt="Papai Noel comemorando o novo recorde"><div class="nbub">HO HO HO!</div></div><div class="nhint">clique ou aperte Enter para continuar</div></div>
     <div class="cine" id="cine" hidden>
       <div class="cbar t"></div><div class="cbar b"></div><div class="cfade" id="cfade"></div>
-      <div class="clog" id="clog"></div><div class="ccap" id="icap"></div><div class="cbub" id="cbub">Vamos lá!</div>
+      <div class="clog" id="clog"></div><div class="ccap" id="icap"></div><div class="cbub" id="cbub">¡Arribaaaaa! ¡Vámonos!</div>
       <button class="cskip" id="cskip">Pular intro (Esc)</button>
     </div>
     <input id="inp" autocomplete="off" autocapitalize="off" autocorrect="off" spellcheck="false" aria-label="Digite aqui">
@@ -938,6 +938,32 @@ function texEarth(){return cvTex(1024,512,(g)=>{const gr=g.createLinearGradient(
   for(let i=0;i<26;i++){const x=rnd(0,1024),y=rnd(90,420);for(let j=0;j<40;j++){g.fillStyle=`hsl(${rnd(60,120)},${rnd(25,45)}%,${rnd(24,40)}%)`;g.beginPath();g.arc(x+rnd(-60,60),y+rnd(-35,35),rnd(8,30),0,7);g.fill()}}
   g.fillStyle='#eef4ff';g.fillRect(0,0,1024,24);g.fillRect(0,488,1024,24);
   for(let i=0;i<130;i++){g.fillStyle=`rgba(255,255,255,${rnd(.25,.6)})`;g.beginPath();g.ellipse(rnd(0,1024),rnd(40,470),rnd(30,110),rnd(4,10),rnd(-.3,.3),0,7);g.fill()}})}
+function texGraffiti(){return cvTex(1024,512,(g,w,h)=>{
+  const spray=(x,y,r,col,n)=>{g.fillStyle=col;for(let i=0;i<n;i++){const a=Math.random()*6.283,d=Math.pow(Math.random(),1.6)*r;g.globalAlpha=Math.random()*.5;g.fillRect(x+Math.cos(a)*d,y+Math.sin(a)*d,2,2)}g.globalAlpha=1};
+  [[300,190,260,'#ff2e88'],[330,360,240,'#3dd6ff'],[840,260,170,'#ffb02e']].forEach(([x,y,r,c])=>{const gr=g.createRadialGradient(x,y,0,x,y,r);gr.addColorStop(0,c+'55');gr.addColorStop(1,c+'00');g.fillStyle=gr;g.fillRect(0,0,w,h)});
+  const drip=(x,y,col)=>{const len=20+Math.random()*60;g.strokeStyle=col;g.lineWidth=5;g.lineCap='round';g.beginPath();g.moveTo(x,y);g.lineTo(x,y+len);g.stroke();g.beginPath();g.arc(x,y+len+3,5,0,7);g.fillStyle=col;g.fill()};
+  g.save();g.translate(330,170);g.rotate(-.08);g.font='italic 900 132px Impact,"Arial Black",sans-serif';g.textAlign='center';g.textBaseline='middle';g.lineJoin='round';
+  g.lineWidth=26;g.strokeStyle='#14051a';g.strokeText('Chileninho',0,0);
+  let gr=g.createLinearGradient(-280,-60,280,60);gr.addColorStop(0,'#ff2e88');gr.addColorStop(.5,'#ffe14a');gr.addColorStop(1,'#ff7a1a');g.fillStyle=gr;g.fillText('Chileninho',0,0);
+  g.lineWidth=4;g.strokeStyle='#ffffffaa';g.strokeText('Chileninho',-3,-4);g.restore();
+  g.save();g.translate(350,350);g.rotate(.03);g.font='900 170px Impact,"Arial Black",sans-serif';g.textAlign='center';g.textBaseline='middle';g.lineJoin='round';
+  g.lineWidth=30;g.strokeStyle='#08121c';g.strokeText('SAFADO',0,0);
+  gr=g.createLinearGradient(0,-80,0,80);gr.addColorStop(0,'#7dff6a');gr.addColorStop(1,'#19c3ff');g.fillStyle=gr;g.fillText('SAFADO',0,0);
+  g.lineWidth=5;g.strokeStyle='#ffffff';g.strokeText('SAFADO',-4,-5);g.restore();
+  for(let i=0;i<14;i++)drip(120+Math.random()*470,405+Math.random()*12,Math.random()<.5?'#19c3ff':'#7dff6a');
+  for(let i=0;i<6;i++)drip(150+Math.random()*380,220+Math.random()*8,'#ff7a1a');
+  // calabresa
+  g.save();g.translate(820,250);g.rotate(-.35);g.lineCap='round';
+  g.lineWidth=96;g.strokeStyle='#2a0806';g.beginPath();g.arc(0,90,150,-2.45,-.7);g.stroke();
+  g.lineWidth=80;gr=g.createLinearGradient(0,-80,0,40);gr.addColorStop(0,'#d2452c');gr.addColorStop(1,'#7c1a12');g.strokeStyle=gr;g.beginPath();g.arc(0,90,150,-2.45,-.7);g.stroke();
+  g.lineWidth=14;g.strokeStyle='#ff8a6a88';g.beginPath();g.arc(0,90,168,-2.2,-1.0);g.stroke();
+  for(let i=0;i<26;i++){const a=-2.4+Math.random()*1.65,r=150+(Math.random()-.5)*50;g.fillStyle='#f6e1c8';g.beginPath();g.arc(Math.cos(a)*r,90+Math.sin(a)*r,3+Math.random()*4,0,7);g.fill()}
+  for(const a of[-2.45,-.7]){const x=Math.cos(a)*150,y=90+Math.sin(a)*150;g.strokeStyle='#e9d9a0';g.lineWidth=6;g.beginPath();g.moveTo(x,y);g.lineTo(x+Math.cos(a)*30,y+Math.sin(a)*30);g.stroke()}
+  g.restore();
+  g.save();g.translate(880,420);g.lineWidth=12;g.fillStyle='#c23a26';g.strokeStyle='#2a0806';g.beginPath();g.ellipse(0,0,58,40,-.2,0,7);g.fill();g.stroke();
+  g.fillStyle='#f08a74';g.beginPath();g.ellipse(0,0,44,28,-.2,0,7);g.fill();
+  for(let i=0;i<10;i++){g.fillStyle='#fbe9d4';g.beginPath();g.arc((Math.random()-.5)*60,(Math.random()-.5)*34,3+Math.random()*3,0,7);g.fill()}g.restore();
+  spray(330,190,300,'#ffffff',900);spray(840,280,200,'#ffd23c',400)})}
 function texCloud(){return cvTex(128,128,(g)=>{for(let i=0;i<14;i++){const x=rnd(34,94),y=rnd(44,84),r=rnd(18,38),gr=g.createRadialGradient(x,y,0,x,y,r);gr.addColorStop(0,'rgba(255,255,255,.95)');gr.addColorStop(1,'rgba(255,255,255,0)');g.fillStyle=gr;g.fillRect(0,0,128,128)}})}
 
 function makePilot(){
@@ -1035,8 +1061,10 @@ function buildIntro(){
   const hm=new THREE.MeshStandardMaterial({color:0xb9bec7,metalness:.45,roughness:.45});
   const hg=new THREE.Mesh(new THREE.BoxGeometry(100,60,120),hm);hg.position.set(165,30,-150);land.add(hg);
   const hroof=new THREE.Mesh(new THREE.CylinderGeometry(50,50,120,28),hm);hroof.rotation.x=Math.PI/2;hroof.position.set(165,60,-150);land.add(hroof);
-  const door=new THREE.Mesh(new THREE.PlaneGeometry(50,40),new THREE.MeshBasicMaterial({color:0x0c141c}));door.rotation.y=-Math.PI/2;door.position.set(114.8,20,-150);land.add(door);
-  const strip=new THREE.Mesh(new THREE.BoxGeometry(1,2,50),new THREE.MeshBasicMaterial({color:0x9be7ff}));strip.position.set(114.5,42,-150);land.add(strip);
+  const door=new THREE.Mesh(new THREE.PlaneGeometry(50,40),new THREE.MeshBasicMaterial({color:0x0c141c}));door.rotation.y=-Math.PI/2;door.position.set(114.8,20,-165);land.add(door);
+  const graf=new THREE.Mesh(new THREE.PlaneGeometry(44,22),new THREE.MeshStandardMaterial({map:texGraffiti(),transparent:true,roughness:.95,polygonOffset:true,polygonOffsetFactor:-2,depthWrite:false}));
+  graf.rotation.y=-Math.PI/2;graf.position.set(114.7,21,-113.5);land.add(graf);
+  const strip=new THREE.Mesh(new THREE.BoxGeometry(1,2,50),new THREE.MeshBasicMaterial({color:0x9be7ff}));strip.position.set(114.5,42,-165);land.add(strip);
   const beacon=glow(0xff3b3b,26);beacon.position.set(165,92,-150);land.add(beacon);IX.beacon=beacon;
   const tm=new THREE.MeshStandardMaterial({color:0xc6463b,metalness:.5,roughness:.5});
   for(const[dx,dz]of[[-6,-6],[6,-6],[-6,6],[6,6]]){const post=new THREE.Mesh(new THREE.BoxGeometry(2,130,2),tm);post.position.set(80+dx,65,-40+dz);land.add(post)}
@@ -1080,7 +1108,7 @@ function buildIntro(){
 }
 function introReset(){
   const p=IX.pilot;IS.attach(p.P);snapPose(p,POSE.stand());p.thumb.quaternion.copy(p.thumbBase);p.thumb.position.copy(p.thumbPos);
-  p.P.position.set(106,0,-150);p.P.rotation.set(0,0,0);p.body.rotation.x=0;p.P.visible=true;
+  p.P.position.set(106,0,-165);p.P.rotation.set(0,0,0);p.body.rotation.x=0;p.P.visible=true;
   IX.ship.position.set(0,25,0);IX.ship.rotation.set(-Math.PI/2,0,0);IX.gear.forEach(g=>{g.visible=true;g.scale.set(1,1,1)});
   IX.canopy.position.set(0,6,9.5);IX.engLight.intensity=0;IX.cabLight.intensity=0;setFlames(0);
   IX.land.visible=true;IX.clouds.forEach(c=>c.visible=true);IX.earth.visible=false;IX.sunS.visible=false;
@@ -1107,12 +1135,13 @@ function introUpdate(dt){
   IX.beacon.material.opacity=IX.towerLight.material.opacity=(T%1)<.5?1:.2;
   const yTop=x=>25.2+11.8*Math.sqrt(Math.max(0,1-(x/16.8)**2)),LA=.55,lad=s=>[33.5-31.5*Math.sin(LA)*s+.94,31.5*Math.cos(LA)*s+.57];let lean=0;
   if(T<2.4){cap(0);const a=-.35+T*.09;cp.set(Math.cos(a)*300,90-T*12,Math.sin(a)*300+40);lk.set(20,22,-40);p.P.visible=false;camK=50}
-  else if(T<7){cap(1);p.P.visible=true;const k=(T-2.4)/4.6,a=new THREE.Vector3(106,0,-150),b=new THREE.Vector3(34.4,0,-22),dir=b.clone().sub(a).normalize(),side=new THREE.Vector3(dir.z,0,-dir.x);
+  else if(T<7){cap(1);p.P.visible=true;const k=(T-2.4)/4.6,a=new THREE.Vector3(106,0,-165),b=new THREE.Vector3(34.4,0,-22),dir=b.clone().sub(a).normalize(),side=new THREE.Vector3(dir.z,0,-dir.x);
     p.P.position.lerpVectors(a,b,k);p.P.rotation.y=Math.atan2(dir.x,dir.z);pose=poseWalk(p,dt,9.5);
     if(Math.floor(p.ph/Math.PI)!==IX.lastStep){IX.lastStep=Math.floor(p.ph/Math.PI);noise(.05,.05,900,'lowpass')}
-    const near=1-sstep(.3,.65,k),P0=p.P.position;
+    const fac=1-sstep(.2,.4,k),near=1-sstep(.5,.75,k),P0=p.P.position;
     const cNear=P0.clone().addScaledVector(dir,30).addScaledVector(side,8).add(new THREE.Vector3(0,13,0)),cFar=P0.clone().add(new THREE.Vector3(70,34,30));
-    cp.copy(cFar).lerp(cNear,near);lk.copy(P0.clone().add(new THREE.Vector3(-20,10,-4))).lerp(P0.clone().add(new THREE.Vector3(0,9,0)),near);camK=2.6}
+    cp.copy(cFar).lerp(cNear,near).lerp(new THREE.Vector3(44,21,-144),fac);
+    lk.copy(P0.clone().add(new THREE.Vector3(-20,10,-4))).lerp(P0.clone().add(new THREE.Vector3(0,9,0)),near).lerp(new THREE.Vector3(110,17,-139),fac);camK=fac>.5?6:2.6}
   else if(T<9.6){cap(2);const k=(T-7)/2.6;
     if(k<.12){p.P.rotation.y+=(-Math.PI/2-p.P.rotation.y)*Math.min(1,dt*10);pose=POSE.stand()}else{p.P.rotation.y=-Math.PI/2;pose=poseClimb(p,dt)}
     const s=.02+sstep(.1,1,k)*.76,[fx,fy]=lad(s);p.P.position.set(fx,k<.1?0:fy,-22);lean=LA*sstep(.05,.15,k);
@@ -1139,7 +1168,8 @@ function introUpdate(dt){
     pose=kk>1.9?POSE.thumb():POSE.seat();pose.hx=-.38;pose.hy=Math.sin(kk*2)*.2*(1-sstep(1.5,1.9,kk));
     if(kk>1.9){const q=new THREE.Quaternion();p.hand.getWorldQuaternion(q);q.invert();p.thumb.quaternion.copy(q);p.thumb.position.set(0,.15,.1).add(new THREE.Vector3(0,.3,0).applyQuaternion(q));
       if(!IX.thumbDone){IX.thumbDone=true;$('cbub').classList.add('on');tone(660,.12,'triangle',.08,990);
-        if(!muted)try{const u=new SpeechSynthesisUtterance('Vamos lá!');u.lang='pt-BR';u.rate=1.05;u.pitch=.9;speechSynthesis.cancel();speechSynthesis.speak(u)}catch(e){}}}}
+        if(AC){let t0=AC.currentTime+.05;[[392,.12],[523,.12],[659,.12],[784,.28],[659,.12],[784,.5]].forEach(([f,d])=>{tone(f,d*.95,'sawtooth',.06,0,t0);tone(f*1.5,d*.9,'square',.02,0,t0);t0+=d})}
+        if(!muted)try{const u=new SpeechSynthesisUtterance('¡Arribaaaa, arriba! ¡Vámonos!');u.lang='es-MX';const vs=speechSynthesis.getVoices();u.voice=vs.find(v=>v.lang==='es-MX')||vs.find(v=>/^es/.test(v.lang))||null;u.rate=1;u.pitch=1.15;speechSynthesis.cancel();setTimeout(()=>speechSynthesis.speak(u),700)}catch(e){}}}}
   else if(T<29.9){cap(9);$('cbub').classList.remove('on');const k=(T-28.4)/1.5;S0.z-=(200+k*k*26000)*dt;setFlames(40+k*80,0x9be7ff);pose=POSE.seat();
     cp.set(S0.x,S0.y+32,S0.z+150-k*60);lk.set(S0.x,S0.y+8,S0.z-200);camK=4;INTRO.warp=k;INTRO.ab=k*.03;
     const L=IX.lp,len=40+k*k*2600;IX.warpLines.material.opacity=Math.min(1,k*2);
