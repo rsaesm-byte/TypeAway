@@ -212,6 +212,11 @@ kbd{font:600 13px "Chakra Petch",sans-serif;border:1px solid var(--line);border-
 .etbub::after{content:'';position:absolute;left:22px;bottom:-14px;border:10px solid transparent;border-top:14px solid #fff;border-left-width:4px}
 .etbub.on{opacity:1;transform:rotate(-3deg)}
 .cskip2{bottom:16px;z-index:14}
+.scream{position:absolute;left:50%;bottom:10%;z-index:13;pointer-events:none;white-space:nowrap;font:700 clamp(40px,8.5vw,104px)/1 "Chakra Petch",sans-serif;color:#fff;letter-spacing:2px;opacity:0;transform:translateX(-50%) scale(.3);
+  -webkit-text-stroke:3px #d62828;text-shadow:4px 4px 0 #d62828,8px 8px 0 #7a0e0e,0 0 34px #ff2e4a}
+.scream.on{opacity:1;animation:scrIn .35s cubic-bezier(.2,1.8,.4,1) forwards,scrShake .07s linear .35s infinite}
+@keyframes scrIn{from{transform:translateX(-50%) scale(.3) rotate(-10deg)}to{transform:translateX(-50%) scale(1) rotate(-3deg)}}
+@keyframes scrShake{0%{transform:translate(-50%,0) rotate(-3deg)}25%{transform:translate(calc(-50% - 4px),3px) rotate(-2deg)}50%{transform:translate(calc(-50% + 3px),-3px) rotate(-4deg)}75%{transform:translate(calc(-50% - 2px),2px) rotate(-3deg)}}
 .cskip2[hidden]{display:none}
 .noel{position:absolute;inset:0;z-index:15;display:grid;place-items:center;background:radial-gradient(circle,#3a0a16dd,#000e);overflow:hidden;cursor:pointer}
 .noel[hidden]{display:none}
@@ -283,6 +288,7 @@ kbd{font:600 13px "Chakra Petch",sans-serif;border:1px solid var(--line);border-
     <div class="toast" id="toast"><b></b><span></span></div>
     <div class="gover" id="gover">GAME OVER</div>
     <div class="etbub" id="etbub">Cadê o baiano?</div>
+    <div class="scream" id="scream">NÃOOOOOOOO!</div>
     <button class="cskip cskip2" id="cskip2" hidden>Pular (Esc)</button>
     <div class="noel" id="noel" hidden><div class="nwrap"><div class="ntitle">NOVO RECORDE!</div><img src="noel.jpg" alt="Papai Noel comemorando o novo recorde"><div class="nbub">HO HO HO!</div></div><div class="nhint">clique ou aperte Enter para continuar</div></div>
     <div class="cine" id="cine" hidden>
@@ -1025,7 +1031,7 @@ function makePilot(){
   const shell=sph(1.55,suit,28,20);shell.position.y=1.32;neck.add(shell);
   const vz=new THREE.Mesh(new THREE.SphereGeometry(1.42,28,18,-Math.PI*.38,Math.PI*.76,Math.PI*.24,Math.PI*.42),visor);vz.position.set(0,1.32,.36);neck.add(vz);
   const rim=new THREE.Mesh(new THREE.TorusGeometry(1.25,.09,8,28,Math.PI*1.1),gray);rim.position.set(0,1.32,.55);rim.rotation.z=Math.PI*.95;neck.add(rim);
-  {const face=new THREE.Mesh(new THREE.CircleGeometry(1.12,48),new THREE.MeshBasicMaterial({alphaTest:.5}));face.position.set(0,1.3,1.6);face.visible=false;neck.add(face);
+  {const face=new THREE.Mesh(new THREE.CircleGeometry(1.12,48),new THREE.MeshBasicMaterial({alphaTest:.5}));face.position.set(0,1.3,1.6);face.visible=false;neck.add(face);neck.userData.face=face;
    new THREE.TextureLoader().load('rosto.png',t=>{face.material.map=t;face.material.needsUpdate=true;face.visible=true},undefined,()=>{})}
   const ridge=box(.32,.35,2.2,suit2);ridge.position.set(0,2.85,-.1);neck.add(ridge);
   for(const sd of[-1,1]){const lamp=cyl(.2,.24,.5,gray,12);lamp.rotation.z=Math.PI/2;lamp.position.set(sd*1.5,1.75,.35);neck.add(lamp);const lg=sph(.15,glowC,8,6);lg.position.set(sd*1.5,1.75,.62);neck.add(lg)}
@@ -1248,44 +1254,75 @@ function makeET(){
 function deathScene(done){
   if(!ETG)ETG=makeET();ETG.G.visible=true;
   for(const e of S.enemies)if(!e.dead)explode(e,false);clearAll();
-  Object.assign(DEATH,{on:true,t:0,done,boom:false,fireT:0,smT:0,bolts:[]});
+  Object.assign(DEATH,{on:true,t:0,done,boom:false,fireT:0,smT:0,misT:0,bombT:0,bolts:[],ammo:[],screamed:false});
+  if(!DEATH.pilot){const p=makePilot();p.P.scale.setScalar(.525);p.P.position.set(0,6.4,6.2);p.P.visible=false;ship.add(p.P);DEATH.pilot=p;
+    body.traverse(o=>{if(o.userData.tag==='canopy')DEATH.canopy=o})}
+  ship.rotation.z=0;
   if(bloom){DEATH.bt=bloom.threshold;bloom.threshold=.9}
-  inp.blur();box.classList.add('intro');$('cskip2').hidden=false;$('gover').className='gover';$('etbub').classList.remove('on');
+  inp.blur();box.classList.add('intro');$('cskip2').hidden=false;$('gover').className='gover';$('etbub').classList.remove('on');$('scream').classList.remove('on');
   tone(260,1.4,'sine',.07,900);tone(390,1.4,'sine',.04,1300);
 }
 function etShot(){const o=ETG.G.position,tx=ship.position.x+rnd(-16,16),ty=ship.position.y+rnd(-12,16),x0=o.x+rnd(-24,24),y0=o.y-14;
   const m=new THREE.Mesh(planeGeo,new THREE.MeshBasicMaterial({color:0x7dff6a,...ADD}));scene.add(m);
   DEATH.bolts.push({m,x0,y0,tx,ty,t:0,dur:.14});flashAt(x0,y0,0x7dff6a,26,.08);tone(rnd(650,950),.06,'square',.03,260)}
+const MIS_GEO={body:new THREE.CylinderGeometry(2.2,2.2,13,10),nose:new THREE.ConeGeometry(2.2,5,10),fin:new THREE.BoxGeometry(7,3,.6)};
+function etMissile(){const o=ETG.G.position,g=new THREE.Group(),red=new THREE.MeshStandardMaterial({color:0xd8282f,metalness:.4,roughness:.4}),wh=new THREE.MeshStandardMaterial({color:0xeeeeee,metalness:.3,roughness:.4});
+  const b=new THREE.Mesh(MIS_GEO.body,wh),n=new THREE.Mesh(MIS_GEO.nose,red),f=new THREE.Mesh(MIS_GEO.fin,red);n.position.y=9;f.position.y=-5;g.add(b,n,f,glow(0xffa04a,16,.9));g.children[3].position.y=-8;scene.add(g);
+  const side=Math.random()<.5?-1:1;DEATH.ammo.push({k:'m',g,x0:o.x+side*30,y0:o.y-6,cx:o.x+side*rnd(160,260),cy:o.y-rnd(40,120),tx:ship.position.x+rnd(-20,20),ty:ship.position.y+rnd(-8,14),t:0,dur:rnd(.8,1.05),sm:0});
+  tone(180,.5,'sawtooth',.05,600);noise(.4,.12,1800,'bandpass')}
+function etBomb(){const o=ETG.G.position,g=new THREE.Group(),bm=new THREE.Mesh(new THREE.SphereGeometry(5.5,14,10),new THREE.MeshStandardMaterial({color:0x22252c,metalness:.6,roughness:.35}));
+  const fuse=new THREE.Mesh(new THREE.CylinderGeometry(1.6,1.6,3,8),new THREE.MeshStandardMaterial({color:0x8a8f98,metalness:.8}));fuse.position.y=6;const led=glow(0xff2e4a,14);led.position.set(0,0,6);g.add(bm,fuse,led);scene.add(g);
+  DEATH.ammo.push({k:'b',g,led,x0:o.x+rnd(-20,20),y0:o.y-16,tx:ship.position.x+rnd(-36,36),ty:ship.position.y+rnd(-14,20),t:0,dur:rnd(1,1.25),h:rnd(60,130)});tone(500,.3,'sine',.04,200)}
+function ammoHit(x,y,big){if(!DEATH.boom&&DEATH.t<6.1){explode({x,y,t:{color:big?0xff8a3d:0xff5a4e,size:big?16:11}},false);ship.userData.shield.material.opacity=1;S.shake=Math.max(S.shake,big?14:9)}}
 function deathUpdate(dt){
-  const T=(DEATH.t+=dt),E=ETG,G=E.G,sx=ship.position.x,sy=ship.position.y,hx=W*.17,hy=H*.12;
+  const T=(DEATH.t+=dt),E=ETG,G=E.G,sx=ship.position.x,sy=ship.position.y,hx=W*.17,hy=H*.12,P=DEATH.pilot;
   E.lights.forEach((s,i)=>{const a=i/12*6.283+T*4;s.position.set(Math.cos(a)*60,-2,Math.sin(a)*60);s.material.opacity=.5+.5*Math.sin(T*14+i)});
   E.ember.material.opacity=.55+.45*Math.abs(Math.sin(T*2.2));
   if(T<1.6){const k=sstep(0,1,T/1.6);G.position.set(W*.8+(hx-W*.8)*k,H*.85+(hy-H*.85)*k,0);G.rotation.set(.35,(1-k)*4,-.3*(1-k))}
   else if(T<3.7){G.position.set(hx,hy+Math.sin(T*3)*4,0);G.rotation.set(.3,0,0);E.head.rotation.set(Math.sin(T*2.6)*.06,Math.sin(T*1.4)*.18,0);
     if(T>2.2&&!$('etbub').classList.contains('on')){$('etbub').classList.add('on');tone(520,.1,'triangle',.07,780)}}
-  else if(T<5.5){$('etbub').classList.remove('on');G.position.set(hx+Math.sin(T*9)*3,hy,0);G.rotation.set(.3,0,Math.atan2(sx-hx,hy-sy)*-.25);
-    DEATH.fireT-=dt;if(T<5&&DEATH.fireT<=0){DEATH.fireT=.055;etShot()}
-    if(T>=5.05&&!DEATH.boom){DEATH.boom=true;ship.visible=false;explode({x:sx,y:sy,t:{color:0x9be7ff,size:30}},true);explode({x:sx,y:sy,t:{color:0x7dff6a,size:22}},true)}}
-  else if(T<7.8){if(!$('gover').classList.contains('on')){$('gover').classList.add('on');tone(220,.5,'sawtooth',.1,110);tone(110,1.2,'square',.06,55,AC?AC.currentTime+.4:0)}
-    if(T>6.5){const k=sstep(6.5,7.6,T);G.position.set(hx-k*W*.9,hy+k*H*.8,0);G.rotation.z=.45*k}}
+  else if(T<8.05){$('etbub').classList.remove('on');G.position.set(hx+Math.sin(T*9)*3,hy,0);G.rotation.set(.3,0,Math.atan2(sx-hx,hy-sy)*-.25);
+    DEATH.fireT-=dt;if(T<5.4&&DEATH.fireT<=0){DEATH.fireT=.06;etShot()}
+    DEATH.misT-=dt;if(T>3.9&&T<5.0&&DEATH.misT<=0){DEATH.misT=.34;etMissile()}
+    DEATH.bombT-=dt;if(T>4.1&&T<4.8&&DEATH.bombT<=0){DEATH.bombT=.5;etBomb()}
+    // astronauta gritando dentro da cabine
+    if(T>6.2){P.P.visible=true;ship.userData.shield.material.opacity=0;const c=DEATH.canopy.material;if(!c.transparent){c.transparent=true;c.opacity=.3;c.depthWrite=false;c.needsUpdate=true}
+      if(!DEATH.screamed){DEATH.screamed=true;for(const f of S.fx){dispose(f.o);if(f.geo)f.geo.dispose()}S.fx=[];boomLight.intensity=0;S.shake=0;$('scream').classList.add('on');tone(950,1.5,'sawtooth',.07,260);tone(700,1.5,'square',.03,180);
+        if(!muted)try{const u=new SpeechSynthesisUtterance('Nããããããããooooooo!');u.lang='pt-BR';u.pitch=1.7;u.rate=.7;speechSynthesis.cancel();speechSynthesis.speak(u)}catch(e){}}
+      const w=T*22;applyPose(P,{hip:[.2,-.2],knee:[.3,.3],ax:[-2.6+Math.sin(w)*.6,-2.6-Math.sin(w)*.6],az:[.6+Math.cos(w)*.3,-.6-Math.cos(w)*.3],fx:[-.5,-.5],hx:0,hy:0,by:0,fing:0},dt,30);
+      P.head.rotation.z=Math.sin(T*34)*.22;const f=P.head.userData.face;if(f)f.scale.set(1+Math.sin(T*18)*.08,1.12+Math.sin(T*18)*.14,1)}
+    if(T>=8&&!DEATH.boom){DEATH.boom=true;$('scream').classList.remove('on');P.P.visible=false;ship.visible=false;explode({x:sx,y:sy,t:{color:0x9be7ff,size:30}},true);explode({x:sx,y:sy,t:{color:0xff8a3d,size:26}},true)}}
+  else if(T<10.4){if(!$('gover').classList.contains('on')){$('gover').classList.add('on');tone(220,.5,'sawtooth',.1,110);tone(110,1.2,'square',.06,55,AC?AC.currentTime+.4:0)}
+    if(T>9.1){const k=sstep(9.1,10.2,T);G.position.set(hx-k*W*.9,hy+k*H*.8,0);G.rotation.z=.45*k}}
   else{finishDeath();return}
   DEATH.smT-=dt;if(DEATH.smT<=0){DEATH.smT=.09;const v=new THREE.Vector3();E.ember.getWorldPosition(v);flashAt(v.x,v.y,0xc8ccd4,6,1.5,{smoke:1,op:.45,grow:2.4,vx:rnd(-6,6),vy:rnd(16,30),z:v.z})}
   for(const b of DEATH.bolts){b.t+=dt;const k=Math.min(1,b.t/b.dur),dx=b.tx-b.x0,dy=b.ty-b.y0;
     b.m.position.set(b.x0+dx*k,b.y0+dy*k,3);b.m.rotation.z=Math.atan2(dy,dx)-Math.PI/2;b.m.scale.set(5,42,1);
     if(k>=1){b.done=true;dispose(b.m);if(!DEATH.boom){sparks(b.tx,b.ty,0x7dff6a,8,380,.25);flashAt(b.tx,b.ty,0xb8ff9a,40,.12);ship.userData.shield.material.opacity=.9;S.shake=Math.max(S.shake,5)}}}
   DEATH.bolts=DEATH.bolts.filter(b=>!b.done);
-  // close no ET fumando
-  const bl=sstep(1.7,2.3,T)*(1-sstep(3.4,3.9,T));
+  for(const a of DEATH.ammo){a.t+=dt;const k=Math.min(1,a.t/a.dur);let x,y,px,py;
+    if(a.k==='m'){const q=1-k;x=q*q*a.x0+2*q*k*a.cx+k*k*a.tx;y=q*q*a.y0+2*q*k*a.cy+k*k*a.ty;const k2=Math.max(0,k-.02),q2=1-k2;px=q2*q2*a.x0+2*q2*k2*a.cx+k2*k2*a.tx;py=q2*q2*a.y0+2*q2*k2*a.cy+k2*k2*a.ty;
+      a.g.position.set(x,y,4);a.g.rotation.z=Math.atan2(y-py,x-px)-Math.PI/2;a.sm-=dt;if(a.sm<=0){a.sm=.03;flashAt(x-(x-px)*3,y-(y-py)*3,0xbfc2c8,7,.9,{smoke:1,op:.55,grow:2.2,vx:rnd(-8,8),vy:rnd(-8,8),z:2})}}
+    else{x=a.x0+(a.tx-a.x0)*k;y=a.y0+(a.ty-a.y0)*k+Math.sin(k*Math.PI)*a.h;a.g.position.set(x,y,4);a.g.rotation.z+=dt*6;a.led.material.opacity=(a.t*8%1)<.5?1:.15}
+    if(k>=1){a.done=true;dispose(a.g);ammoHit(a.tx,a.ty,a.k==='b')}}
+  DEATH.ammo=DEATH.ammo.filter(a=>!a.done);
+  // câmeras: close no ET fumando e close no astronauta gritando
+  const bl=sstep(1.7,2.3,T)*(1-sstep(3.4,3.9,T)),bp=sstep(6.1,6.4,T)*(1-sstep(7.85,8,T));
   if(bl>0){const hw=new THREE.Vector3();E.head.getWorldPosition(hw);
     cam.position.lerpVectors(new THREE.Vector3(0,0,camZ),new THREE.Vector3(hw.x+12,hw.y+12,hw.z+62),bl);cam.lookAt(new THREE.Vector3(0,0,0).lerp(hw,bl))}
+  else if(bp>0){const c=new THREE.Vector3(sx,sy+10,6),sh=.6;
+    cam.position.lerpVectors(new THREE.Vector3(0,0,camZ),new THREE.Vector3(sx+rnd(-1,1)*sh,sy+10.5+rnd(-1,1)*sh,25),bp);cam.lookAt(new THREE.Vector3(0,0,0).lerp(c,bp))}
   else cam.rotation.set(0,0,0);
 }
 function finishDeath(){
   if(!DEATH.on)return;DEATH.on=false;
   if(!DEATH.boom){DEATH.boom=true;ship.visible=false;explode({x:ship.position.x,y:ship.position.y,t:{color:0x9be7ff,size:30}},true)}
-  for(const b of DEATH.bolts)dispose(b.m);DEATH.bolts=[];if(ETG)ETG.G.visible=false;
+  for(const b of DEATH.bolts)dispose(b.m);DEATH.bolts=[];for(const a of DEATH.ammo)dispose(a.g);DEATH.ammo=[];if(ETG)ETG.G.visible=false;
+  if(DEATH.pilot)DEATH.pilot.P.visible=false;
+  if(DEATH.canopy){const c=DEATH.canopy.material;c.transparent=false;c.opacity=1;c.depthWrite=true;c.needsUpdate=true}
+  try{speechSynthesis.cancel()}catch(e){}
   if(bloom)bloom.threshold=DEATH.bt??.42;
-  cam.rotation.set(0,0,0);box.classList.remove('intro');$('cskip2').hidden=true;$('gover').className='gover';$('etbub').classList.remove('on');
+  cam.rotation.set(0,0,0);box.classList.remove('intro');$('cskip2').hidden=true;$('gover').className='gover';$('etbub').classList.remove('on');$('scream').classList.remove('on');
   const d=DEATH.done;DEATH.done=null;if(d)d();
 }
 function santa(done){
