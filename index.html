@@ -2,7 +2,8 @@
 <html lang="pt-BR">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover,interactive-widget=resizes-content">
+<meta name="theme-color" content="#0a0509">
 <title>TypeAway</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Chakra+Petch:wght@400;600;700&display=swap" rel="stylesheet">
@@ -16,7 +17,7 @@
 *{box-sizing:border-box;min-width:0}
 body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 "Chakra Petch",system-ui,sans-serif;overflow-x:clip}
 html,body{height:100%}
-.wrap{max-width:1320px;margin:0 auto;height:100vh;height:100dvh;display:flex;flex-direction:column;gap:clamp(6px,1vh,10px);padding:clamp(8px,1.2vh,16px) max(2vw,10px);background:var(--bg)}
+.wrap{max-width:1320px;margin:0 auto;height:100vh;height:100dvh;height:var(--app-h,100dvh);display:flex;flex-direction:column;gap:clamp(6px,1vh,10px);padding:clamp(8px,1.2vh,16px) max(2vw,10px);background:var(--bg)}
 .wrap:fullscreen{max-width:none;width:100%}
 .top{flex:none;display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:6px 16px}
 h1{font:700 clamp(22px,3.4vh,36px)/1.05 "Chakra Petch",sans-serif;margin:0}
@@ -234,6 +235,42 @@ kbd{font:600 13px "Chakra Petch",sans-serif;border:1px solid var(--line);border-
 @keyframes fall{from{transform:translate(0,0) rotate(0)}to{transform:translate(var(--dx),115vh) rotate(var(--r))}}
 .nhint{position:absolute;bottom:5%;left:50%;transform:translateX(-50%);color:#fff;opacity:.8;font-size:15px;white-space:nowrap}
 @media(prefers-reduced-motion:reduce){.noel img,.ntitle,.nbub,.gover.on{animation:none}.gover.on{opacity:1}}
+.tapkb{position:absolute;left:50%;bottom:14px;transform:translateX(-50%);z-index:9;min-height:44px;padding:0 18px;border-radius:99px;border:1px solid var(--ice);background:#0a0509d9;color:var(--ice);font:700 15px "Chakra Petch",sans-serif;box-shadow:0 0 18px #9be7ff55;cursor:pointer;animation:tapP 1.2s ease-in-out infinite}
+.tapkb[hidden]{display:none}
+@keyframes tapP{50%{box-shadow:0 0 28px #9be7ffaa}}
+@media(max-width:600px){
+  .wrap{padding:max(6px,env(safe-area-inset-top)) max(6px,env(safe-area-inset-right)) max(6px,env(safe-area-inset-bottom)) max(6px,env(safe-area-inset-left));gap:6px}
+  .top{flex-wrap:nowrap;gap:8px}
+  .top>div:first-child{flex:none}
+  h1{font-size:20px}
+  .top p{display:none}
+  .bar{flex:1;flex-wrap:nowrap;overflow-x:auto;justify-content:flex-start;scrollbar-width:none;-webkit-overflow-scrolling:touch;mask-image:linear-gradient(90deg,#000 88%,transparent)}
+  .bar::-webkit-scrollbar{display:none}
+  .bar button{flex:none;min-height:40px;padding:0 10px;font-size:13px}
+  #bHome{padding-left:4px}
+  .et{width:30px;height:30px}
+  body.playing .top>div:first-child{display:none}
+  #game{border-radius:12px;min-height:200px}
+  .box{padding:16px;border-radius:14px}
+  .box h2{font-size:24px}
+  .box p{font-size:14px}
+  .seg button{min-height:42px;font-size:14px}
+  .seg button small{font-size:12px}
+  .jt{font-size:13px;gap:4px 10px}
+  .lb{font-size:15px;padding:1px 7px}
+  .judge b{font-size:26px}
+  .judge{top:62%}
+  .toast b{font-size:36px}
+  .cbub,.etbub{font-size:18px;padding:6px 12px}
+  .ccap{font-size:18px}
+  .clog{font-size:11px;letter-spacing:1px}
+  .noel img{height:min(38vh,320px)}
+  .nbub{left:60%;top:-6%}
+  .heat{top:50px;width:min(78%,320px)}
+  .hud{padding:6px 8px}.hud .g{gap:8px;flex-wrap:nowrap}.hud small{font-size:11px}.hud b{font-size:16px}.hopt{display:none}
+  #hShield{letter-spacing:1px}
+}
+@media(max-height:500px) and (max-width:950px){.top p{display:none}h1{font-size:18px}.heat{top:60px}.hud b{font-size:16px}}
 #inp{position:absolute;left:0;bottom:0;width:1px;height:1px;opacity:0;font-size:16px;border:0;padding:0}
 @media(max-width:980px){.heat{top:104px}.judge{top:62%}}
 @media(max-width:600px){.hud{padding:8px 10px}.hud .g{gap:10px}.hud b{font-size:18px}.heat{top:96px}.lb{font-size:16px}.lb.boss{font-size:20px}.bot{display:none}.res b{font-size:19px}}
@@ -272,8 +309,8 @@ kbd{font:600 13px "Chakra Petch",sans-serif;border:1px solid var(--line);border-
       <div class="g">
         <div><small>Pontos</small><b id="hPts">0</b></div>
         <div><small>Onda</small><b id="hWave">1</b></div>
-        <div><small>Combo</small><b id="hCombo">0</b></div>
-        <div><small>Velocidade</small><b id="hSpd">0 km/s</b></div>
+        <div class="hopt"><small>Combo</small><b id="hCombo">0</b></div>
+        <div class="hopt"><small>Velocidade</small><b id="hSpd">0 km/s</b></div>
       </div>
       <div class="g" style="text-align:right">
         <div><small>PPM</small><b id="hWpm">0</b></div>
@@ -296,6 +333,7 @@ kbd{font:600 13px "Chakra Petch",sans-serif;border:1px solid var(--line);border-
       <div class="clog" id="clog"></div><div class="ccap" id="icap"></div><div class="cbub" id="cbub">¡Arribaaaaa! ¡Vámonos!</div>
       <button class="cskip" id="cskip">Pular intro (Esc)</button>
     </div>
+    <button class="tapkb" id="tapkb" hidden>Toque aqui para digitar</button>
     <input id="inp" autocomplete="off" autocapitalize="off" autocorrect="off" spellcheck="false" aria-label="Digite aqui">
 
     <div class="panel" id="pStart">
@@ -541,7 +579,7 @@ const box=$('game'),labels=$('labels'),inp=$('inp');
 function noGL(){$('noGL').hidden=false;$('bStart').disabled=true}
 if(!window.THREE){noGL();return}
 let R;try{R=new THREE.WebGLRenderer({canvas:$('cv'),antialias:true,powerPreference:'high-performance'})}catch(e){noGL();return}
-R.setPixelRatio(Math.min(devicePixelRatio||1,1.5));
+const TOUCH=matchMedia('(pointer:coarse)').matches;R.setPixelRatio(Math.min(devicePixelRatio||1,TOUCH?1.25:1.5));
 const scene=new THREE.Scene(),FOV=50,cam=new THREE.PerspectiveCamera(FOV,1,1,9000);
 const TAN=Math.tan(FOV*Math.PI/360);
 let W=800,H=600,camZ=600,IS=null,icam=null;
@@ -744,12 +782,12 @@ function spawn(type,x,y){
   lb.className='lb'+({boss:' boss',mini:' mini',missile:' mis'}[type]||'');labels.appendChild(lb);
   const base=type==='missile'?115:(46+S.wave*3.4);
   const e={type,t,g,mat,lb,disp:d,typed:0,x:x??rnd(-W/2+70,W/2-70),y:y??H/2+t.size+30,kb:0,dead:false,
-    spd:t.spd*DIFF[diff].spd*base*rnd(.9,1.1),ph:rnd(0,6.3),sT:type==='boss'?2.4:type==='gun'?rnd(1.5,3):2.6,alt:0,rx:rnd(-1,1),ry:rnd(-1,1)};
+    spd:t.spd*DIFF[diff].spd*base*rnd(.9,1.1)*Math.min(1,Math.max(.6,H/650)),ph:rnd(0,6.3),sT:type==='boss'?2.4:type==='gun'?rnd(1.5,3):2.6,alt:0,rx:rnd(-1,1),ry:rnd(-1,1)};
   if(type==='gun'||type==='missile')e.rx=0;
   if(type==='ufo'){e.rx=e.ry=0;e.vx=(e.x>0?-1:1)*rnd(95,130)*DIFF[diff].spd;const ks=Object.keys(BONUS);e.bonus=ks[Math.random()*ks.length|0];e.tag=`<i>${BONUS[e.bonus].n}</i>`;lb.classList.add('ufo');tone(500,.5,'sine',.05,900);tone(900,.5,'sine',.04,500,AC?AC.currentTime+.25:0)}
   setLabel(e);S.enemies.push(e);return e;
 }
-function setLabel(e){e.lb.innerHTML=(e.tag||'')+`<b>${e.disp.slice(0,e.typed)}</b>${e.disp.slice(e.typed)}`;e.lb.classList.toggle('on',e===S.target);e.mat.emissiveIntensity=e===S.target?.8:.25}
+function setLabel(e){e.lb.innerHTML=(e.tag||'')+`<b>${e.disp.slice(0,e.typed)}</b>${e.disp.slice(e.typed)}`;e.lb.classList.toggle('on',e===S.target);e.mat.emissiveIntensity=e===S.target?.8:.25;e.lw=e.lb.offsetWidth}
 function kill(e){e.dead=true;dispose(e.g);e.lb.remove();if(S.target===e)S.target=null}
 function doom(e){e.dead=true;e.lb.remove();if(S.target===e)S.target=null;S.corpses.push(e)}
 function bury(e){dispose(e.g);S.corpses=S.corpses.filter(c=>c!==e)}
@@ -1390,6 +1428,7 @@ function frame(t){
     bloom.strength=.75+(S?S.tier*.1+pulse*.25+S.warp*.8:0);composer.render(dt)}
   else R.render(scene,cam);
   setHint(S&&S.playing&&!S.paused&&S.target?S.target.disp[S.target.typed]:null);
+  {const pl=!!(S&&S.playing&&!S.paused&&!INTRO.on&&!DEATH.on);document.body.classList.toggle('playing',pl);const tk=$('tapkb'),show=TOUCH&&pl&&document.activeElement!==inp;if(tk.hidden===show)tk.hidden=!show}
   kbdEl.classList.toggle('fever',!!(S&&S.playing&&S.fever));
   requestAnimationFrame(frame);
 }
@@ -1427,7 +1466,7 @@ function update(dt){
         e.sT=e.type==='boss'?2.2:e.type==='gun'?rnd(3,4.5)/DIFF[diff].rate:3.4;
         const m=spawn(fire?'missile':'mini',e.x+rnd(-20,20),e.y-e.t.size);m.kb=fire?-60:-120;flashAt(e.x,e.y-e.t.size,fire?0xff3b3b:e.t.color,90,.3);
         if(fire)tone(300,.15,'square',.04,120)}}
-    V.set(e.x,e.y,0).project(cam);const lx=(V.x+1)/2*W,ly=(1-V.y)/2*H+e.t.size*.9+8;
+    V.set(e.x,e.y,0).project(cam);const hw2=(e.lw||60)/2+4,lx=Math.min(W-hw2,Math.max(hw2,(V.x+1)/2*W)),ly=(1-V.y)/2*H+e.t.size*.9+8;
     e.lb.style.transform=`translate(${lx}px,${ly}px) translate(-50%,0)`;
     e.lb.classList.toggle('danger',d<170);
     if(d<e.t.size+24){explode(e,false);kill(e);hitShip()}
@@ -1540,6 +1579,8 @@ function goHome(){
   ship.visible=true;ship.rotation.z=0;morphId++;['pOver','pPause'].forEach(id=>$(id).hidden=true);$('pStart').hidden=false;$('bPause').textContent='Pausar';
   heatEl.classList.remove('fever');document.documentElement.style.setProperty('--tier',TIERS[0].c);showRec();$('bStart').focus()}
 $('bHome').addEventListener('click',goHome);
+$('tapkb').addEventListener('click',e=>{e.preventDefault();inp.focus()});
+{const vv=window.visualViewport;const fit=()=>{document.documentElement.style.setProperty('--app-h',vv.height+'px');if(vv.offsetTop)window.scrollTo(0,0)};if(vv){vv.addEventListener('resize',fit);vv.addEventListener('scroll',fit);fit()}}
 $('cskip2').addEventListener('click',()=>finishDeath());
 $('noel').addEventListener('click',()=>finishNoel());
 $('nmForm').addEventListener('submit',e=>{e.preventDefault();const f=e.currentTarget,n=($('nmIn').value.trim()||'Piloto').slice(0,16);store.set('tecla-nome',n);
