@@ -189,6 +189,20 @@ kbd{font:600 13px "Chakra Petch",sans-serif;border:1px solid var(--line);border-
 @keyframes smoke{0%{opacity:0;transform:translate(0,5px) scale(.8)}30%{opacity:.9}100%{opacity:0;transform:translate(3px,-6px) scale(1.15)}}
 @keyframes ember{50%{fill:#ffb03b}}
 @media(prefers-reduced-motion:reduce){.et .smk{animation:none;opacity:.7}.et .ember{animation:none}}
+.nm{margin:0 0 12px;padding:12px;border:1px solid var(--gold);border-radius:12px;background:#ffc93c14}
+.nm[hidden]{display:none}
+.nm label{display:block;font-weight:700;color:var(--gold);margin-bottom:6px}
+.nm div{display:flex;gap:8px}
+.nm input{flex:1;min-height:44px;font:600 16px "Chakra Petch",sans-serif;border-radius:10px;border:1px solid var(--line);background:#00000066;color:var(--ink);padding:0 12px}
+.nm input:focus-visible{outline:3px solid var(--gold);outline-offset:1px}
+.nm button{min-height:44px;padding:0 18px;border:0;border-radius:10px;background:var(--gold);color:#0a0509;font:700 16px "Chakra Petch",sans-serif;cursor:pointer}
+.rank{list-style:none;margin:0 0 14px;padding:0;display:grid;gap:4px;counter-reset:r}
+.rank:empty{display:none}
+.rank li{display:flex;gap:10px;align-items:center;padding:6px 10px;border-radius:8px;background:#ffffff08;font-size:15px;counter-increment:r}
+.rank li::before{content:counter(r) "º";color:var(--muted);min-width:2.4ch}
+.rank li span{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.rank li b{margin-left:auto;font-variant-numeric:tabular-nums;white-space:nowrap}
+.rank li.me{background:#ffc93c24;box-shadow:inset 0 0 0 1px var(--gold)}
 #inp{position:absolute;left:0;bottom:0;width:1px;height:1px;opacity:0;font-size:16px;border:0;padding:0}
 @media(max-width:980px){.heat{top:104px}.judge{top:62%}}
 @media(max-width:600px){.hud{padding:8px 10px}.hud .g{gap:10px}.hud b{font-size:18px}.heat{top:96px}.lb{font-size:16px}.lb.boss{font-size:20px}.bot{display:none}.res b{font-size:19px}}
@@ -278,7 +292,7 @@ kbd{font:600 13px "Chakra Petch",sans-serif;border:1px solid var(--line);border-
           <kbd>Backspace</kbd><span>solta o alvo atual</span>
         </div>
         <button class="go" id="bStart">Decolar</button>
-        <div class="rec">Recorde neste idioma: <b id="recStart">0</b></div>
+        <div class="rec">Recorde: <b id="recStart">0</b></div>
         <p id="noGL" hidden style="color:var(--red);margin:12px 0 0">Seu navegador não conseguiu iniciar o WebGL. Tente outro navegador ou ative a aceleração de hardware.</p>
       </div>
     </div>
@@ -301,6 +315,8 @@ kbd{font:600 13px "Chakra Petch",sans-serif;border:1px solid var(--line);border-
           <div><small>Maior combo</small><b id="rCombo">0</b></div>
           <div><small>Perfeitos</small><b id="rPerf">0</b></div>
         </div>
+        <form class="nm" id="nmForm" hidden><label for="nmIn" id="nmLbl">Novo recorde! Coloque seu nome:</label><div><input id="nmIn" maxlength="16" autocomplete="nickname" placeholder="Seu nome"><button type="submit">Salvar</button></div></form>
+        <ol class="rank" id="rankOver" aria-label="Ranking"></ol>
         <button class="go" id="bAgain">Nova missão</button>
         <div class="rec">Recorde neste idioma: <b id="recOver">0</b></div>
       </div>
@@ -414,7 +430,13 @@ const norm=w=>w.normalize('NFD').replace(/[\u0300-\u036f]/g,'');
 const recKey=()=>`tecla2-rec-${lang}-${diff}${accents?'':'-sa'}`;
 function seg(id,val,fn){const el=$(id);const set=v=>el.querySelectorAll('button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.v==String(v)));set(val);
   el.addEventListener('click',e=>{const b=e.target.closest('button');if(b){fn(b.dataset.v);set(b.dataset.v);showRec()}})}
-function showRec(){$('recStart').textContent=fmt(+(store.get(recKey())||0))}
+const topKey=()=>`tecla-top-${lang}-${diff}${accents?'':'-sa'}`;
+function getTop(){try{const t=JSON.parse(store.get(topKey())||'[]');return Array.isArray(t)?t:[]}catch(e){return[]}}
+function setTop(t){store.set(topKey(),JSON.stringify(t.slice(0,10)))}
+function recText(){const t=getTop(),old=+(store.get(recKey())||0),best=Math.max(old,t[0]?t[0].p:0);return fmt(best)+(t[0]&&t[0].p>=best?' · '+t[0].n:'')}
+function renderRank(el,me){el.innerHTML='';getTop().slice(0,5).forEach((r,i)=>{const li=document.createElement('li');if(r===me||(me&&r.d===me.d))li.className='me';
+  const n=document.createElement('span');n.textContent=r.n;const b=document.createElement('b');b.textContent=fmt(r.p)+' · onda '+r.w;li.append(n,b);el.appendChild(li)})}
+function showRec(){$('recStart').textContent=recText()}
 seg('sLang',lang,v=>{lang=v;store.set('tecla-lang',v)});
 seg('sDiff',diff,v=>{diff=+v;store.set('tecla-dif',v)});
 seg('sMode',MODE,v=>{MODE=v;store.set('tecla-mode',v)});
@@ -1284,8 +1306,11 @@ function over(){
     $('oT').textContent=rec&&S.pts>0?'Novo recorde!':(mA?'Missão encerrada':'Nave destruída');
     $('oS').textContent=`${({pt:'Português',en:'English',es:'Español'})[S.lang]} · ${DIFF[diff].name}${S.accents?'':' · sem acentos'} · caiu na onda ${S.wave}.`;if(mA)$('oS').textContent='Diário de bordo: nave abatida na onda '+S.wave+'. '+$('oS').textContent.replace(/ · caiu na onda \d+\./,'.');
     $('rPts').textContent=fmt(S.pts);$('rWave').textContent=S.wave;$('rWpm').textContent=S.wpm;$('rAcc').textContent=S.acc+'%';
-    $('rCombo').textContent=S.maxCombo;$('rPerf').textContent=S.perf;$('recOver').textContent=fmt(Math.max(best,S.pts));showRec();
-    if(!mA)sign();$('pOver').hidden=false;$('pOver').scrollTop=0;$('bAgain').focus({preventScroll:true});
+    $('rCombo').textContent=S.maxCombo;$('rPerf').textContent=S.perf;showRec();
+    {const t=getTop(),qual=S.pts>0&&(t.length<10||S.pts>t[t.length-1].p),f=$('nmForm');f.hidden=!qual;
+     if(qual){$('nmLbl').textContent=(t.length===0||S.pts>t[0].p)&&S.pts>=best?'Novo recorde! Coloque seu nome:':'Você entrou no Top 10! Coloque seu nome:';$('nmIn').value=store.get('tecla-nome')||'';f.dataset.pts=Math.round(S.pts);f.dataset.wave=S.wave}
+     renderRank($('rankOver'),null);$('recOver').textContent=recText()}
+    if(!mA)sign();$('pOver').hidden=false;$('pOver').scrollTop=0;if(!$('nmForm').hidden)$('nmIn').focus({preventScroll:true});else $('bAgain').focus({preventScroll:true});
   },1300);
 }
 function pause(p){if(!S||!S.playing)return;S.paused=p;$('pPause').hidden=!p;$('bPause').textContent=p?'Continuar':'Pausar';if(p)$('bResume').focus();else{S.lastKey=performance.now()/1000;inp.focus()}}
@@ -1321,6 +1346,10 @@ function goHome(){
   ship.visible=true;ship.rotation.z=0;morphId++;['pOver','pPause'].forEach(id=>$(id).hidden=true);$('pStart').hidden=false;$('bPause').textContent='Pausar';
   heatEl.classList.remove('fever');document.documentElement.style.setProperty('--tier',TIERS[0].c);showRec();$('bStart').focus()}
 $('bHome').addEventListener('click',goHome);
+$('nmForm').addEventListener('submit',e=>{e.preventDefault();const f=e.currentTarget,n=($('nmIn').value.trim()||'Piloto').slice(0,16);store.set('tecla-nome',n);
+  const t=getTop(),entry={n,p:+f.dataset.pts,w:+f.dataset.wave,d:Date.now()};t.push(entry);t.sort((a,b)=>b.p-a.p);setTop(t);
+  if(entry.p>+(store.get(recKey())||0))store.set(recKey(),entry.p);
+  f.hidden=true;renderRank($('rankOver'),entry);showRec();$('recOver').textContent=recText();tone(660,.12,'triangle',.08,1320);$('bAgain').focus({preventScroll:true})});
 $('bReload').addEventListener('click',()=>{try{location.reload()}catch(e){}});
 $('bAgain').addEventListener('click',()=>{$('pOver').hidden=true;$('pStart').hidden=false;$('bStart').focus()});
 $('bResume').addEventListener('click',()=>pause(false));
