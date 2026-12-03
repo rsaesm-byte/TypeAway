@@ -271,6 +271,53 @@ kbd{font:600 13px "Chakra Petch",sans-serif;border:1px solid var(--line);border-
   #hShield{letter-spacing:1px}
 }
 @media(max-height:500px) and (max-width:950px){.top p{display:none}h1{font-size:18px}.heat{top:60px}.hud b{font-size:16px}}
+/* modo celular forçado pelo botão */
+body.mobile .hud{padding:8px 10px}
+body.mobile .hud .g{gap:10px}
+body.mobile .hud b{font-size:18px}
+body.mobile .heat{top:96px}
+body.mobile .lb{font-size:16px}
+body.mobile .lb.boss{font-size:20px}
+body.mobile .bot{display:none}
+body.mobile .res b{font-size:19px}
+body.mobile .wrap{padding:max(6px,env(safe-area-inset-top)) max(6px,env(safe-area-inset-right)) max(6px,env(safe-area-inset-bottom)) max(6px,env(safe-area-inset-left));gap:6px}
+body.mobile .top{flex-wrap:nowrap;gap:8px}
+body.mobile .top>div:first-child{flex:none}
+body.mobile h1{font-size:20px}
+body.mobile .top p{display:none}
+body.mobile .bar{flex:1;flex-wrap:nowrap;overflow-x:auto;justify-content:flex-start;scrollbar-width:none;-webkit-overflow-scrolling:touch;mask-image:linear-gradient(90deg,#000 88%,transparent)}
+body.mobile .bar::-webkit-scrollbar{display:none}
+body.mobile .bar button{flex:none;min-height:40px;padding:0 10px;font-size:13px}
+body.mobile #bHome{padding-left:4px}
+body.mobile .et{width:30px;height:30px}
+body.mobile.playing .top>div:first-child{display:none}
+body.mobile #game{border-radius:12px;min-height:200px}
+body.mobile .box{padding:16px;border-radius:14px}
+body.mobile .box h2{font-size:24px}
+body.mobile .box p{font-size:14px}
+body.mobile .seg button{min-height:42px;font-size:14px}
+body.mobile .seg button small{font-size:12px}
+body.mobile .jt{font-size:13px;gap:4px 10px}
+body.mobile .lb{font-size:15px;padding:1px 7px}
+body.mobile .judge b{font-size:26px}
+body.mobile .judge{top:62%}
+body.mobile .toast b{font-size:36px}
+body.mobile .cbub,body.mobile .etbub{font-size:18px;padding:6px 12px}
+body.mobile .ccap{font-size:18px}
+body.mobile .clog{font-size:11px;letter-spacing:1px}
+body.mobile .noel img{height:min(38vh,320px)}
+body.mobile .nbub{left:60%;top:-6%}
+body.mobile .heat{top:50px;width:min(78%,320px)}
+body.mobile .hud{padding:6px 8px}
+body.mobile .hud .g{gap:8px;flex-wrap:nowrap}
+body.mobile .hud small{font-size:11px}
+body.mobile .hud b{font-size:16px}
+body.mobile .hopt{display:none}
+body.mobile #hShield{letter-spacing:1px}
+body.mobile .kwrap{display:none}
+body.mobile .wrap{max-width:460px}
+body.mobile #game{min-height:200px}
+#bMobile[aria-pressed=true]{border-color:var(--ice);color:var(--ice);box-shadow:inset 0 0 0 1px var(--ice)}
 #inp{position:absolute;left:0;bottom:0;width:1px;height:1px;opacity:0;font-size:16px;border:0;padding:0}
 @media(max-width:980px){.heat{top:104px}.judge{top:62%}}
 @media(max-width:600px){.hud{padding:8px 10px}.hud .g{gap:10px}.hud b{font-size:18px}.heat{top:96px}.lb{font-size:16px}.lb.boss{font-size:20px}.bot{display:none}.res b{font-size:19px}}
@@ -293,6 +340,7 @@ kbd{font:600 13px "Chakra Petch",sans-serif;border:1px solid var(--line);border-
       <path d="M23 14.4c6.8-.3 12.6.9 16.6 3-1.3 1.9-4.6 2-8 1.4-3.2-.6-5.7-1.5-8.6-1.5z" fill="#0c0c0e"/>
     </svg><span>Início</span></button>
     <button id="bReload">Atualizar</button>
+    <button id="bMobile" aria-pressed="false" title="Liga ou desliga o layout de celular">Celular</button>
     <button id="bMusic">Música: ligada</button>
     <button id="bSound">Som: ligado</button>
     <button id="bFull">Tela cheia</button>
@@ -1579,6 +1627,8 @@ function goHome(){
   ship.visible=true;ship.rotation.z=0;morphId++;['pOver','pPause'].forEach(id=>$(id).hidden=true);$('pStart').hidden=false;$('bPause').textContent='Pausar';
   heatEl.classList.remove('fever');document.documentElement.style.setProperty('--tier',TIERS[0].c);showRec();$('bStart').focus()}
 $('bHome').addEventListener('click',goHome);
+{const b=$('bMobile'),set=on=>{document.body.classList.toggle('mobile',on);b.setAttribute('aria-pressed',on);b.textContent='Celular: '+(on?'ligado':'desligado');store.set('tecla-mobile',on?'1':'0')};
+ const sv=store.get('tecla-mobile');set(sv===null?TOUCH:sv==='1');b.addEventListener('click',()=>set(!document.body.classList.contains('mobile')))}
 $('tapkb').addEventListener('click',e=>{e.preventDefault();inp.focus()});
 {const vv=window.visualViewport;const fit=()=>{document.documentElement.style.setProperty('--app-h',vv.height+'px');if(vv.offsetTop)window.scrollTo(0,0)};if(vv){vv.addEventListener('resize',fit);vv.addEventListener('scroll',fit);fit()}}
 $('cskip2').addEventListener('click',()=>finishDeath());
