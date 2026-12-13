@@ -155,7 +155,7 @@ kbd{font:600 13px "Chakra Petch",sans-serif;border:1px solid var(--line);border-
 .spd b{font:700 18px "Chakra Petch",sans-serif;color:var(--ink);font-variant-numeric:tabular-nums;white-space:nowrap;min-width:9ch;text-align:right}
 @media(max-width:700px),(max-height:520px){.kwrap{display:none}}
 @media(max-height:760px){.top p{display:none}}
-@media(max-height:900px){#pStart .box>p:not(#noGL),#pStart .help{display:none}#pStart .box h2{margin-bottom:10px}#pStart .seg{margin-bottom:10px}#pStart .tog{margin-bottom:10px}#pStart .jt{margin-bottom:12px}}
+@media(max-height:900px){#pStart .box>p:not(#noGL),#pStart .help,#pStart .rlbl,#pStart .jt{display:none}#pStart .box h2{margin-bottom:10px}#pStart .seg{margin-bottom:10px}#pStart .tog{margin-bottom:10px}#pStart .jt{margin-bottom:12px}}
 @media(prefers-reduced-motion:reduce){.kbd.fever,.k.nx{animation:none}}
 .kg{position:absolute;top:12px;right:12px;z-index:3;background:#1c0409e6;border:2px solid var(--gold);border-radius:12px;padding:4px 14px;text-align:center;opacity:0;transform:scale(.6);transition:opacity .3s,transform .3s cubic-bezier(.2,1.6,.4,1)}
 .kg small{display:block;font-size:12px;color:var(--gold);letter-spacing:2px;font-weight:700}
@@ -380,7 +380,7 @@ body.mobile #game{min-height:200px}
     <div class="etbub" id="etbub">Cadê o baiano?</div>
     <div class="scream" id="scream">NÃOOOOOOOO!</div>
     <button class="cskip cskip2" id="cskip2" hidden>Pular (Esc)</button>
-    <div class="noel" id="noel" hidden><div class="ntitle">NOVO RECORDE!</div><div class="nwrap"><img src="noel.jpg" alt="Papai Noel comemorando o novo recorde"><div class="nbub">HO HO HO!</div></div><div class="lyric" id="lyric"></div><div class="nhint">clique ou aperte Enter para continuar</div></div>
+    <div class="noel" id="noel" hidden><div class="ntitle">NOVO RECORDE!</div><div class="nwrap"><div class="nbub">HO HO HO!</div></div><div class="lyric" id="lyric"></div><div class="nhint">clique ou aperte Enter para continuar</div></div>
     <div class="cine" id="cine" hidden>
       <div class="cbar t"></div><div class="cbar b"></div><div class="cfade" id="cfade"></div>
       <div class="clog" id="clog"></div><div class="ccap" id="icap"></div><div class="cbub" id="cbub">¡Arribaaaaa! ¡Vámonos!</div>
@@ -393,11 +393,6 @@ body.mobile #game{min-height:200px}
       <div class="box">
         <h2>Prepare a nave</h2>
         <p>Ondas cada vez mais rápidas, naves que disparam mísseis, porta-naves, chefão a cada 5 ondas e discos voadores dourados com bônus: disparo duplo, corrente elétrica, câmera lenta, pontos x2, escudo e EMP extra.</p>
-        <div class="lbl">Modo</div>
-        <div class="seg" id="sMode" style="grid-template-columns:repeat(2,minmax(0,1fr))">
-          <button data-v="A">A · Padrão<small>intro 3D do piloto</small></button>
-          <button data-v="B">B · Bahia<small>versão zoeira</small></button>
-        </div>
         <div class="lbl">Idioma</div>
         <div class="seg" id="sLang">
           <button data-v="pt">Português<small>PT-BR</small></button>
@@ -411,7 +406,7 @@ body.mobile #game{min-height:200px}
           <button data-v="2">Ás<small>2 escudos</small></button>
         </div>
         <label class="tog"><input type="checkbox" id="acc"><span><b>Exigir acentos</b><small id="accTxt">á, ã, ç, é, ñ são letras diferentes de a, c, e, n</small></span></label>
-        <div class="lbl">Ritmo (tempo entre teclas certas)</div>
+        <div class="lbl rlbl">Ritmo (tempo entre teclas certas)</div>
         <div class="jt"><span><b class="j-p">PERFEITO</b> até 0,15 s</span><span><b class="j-o">ÓTIMO</b> até 0,23 s</span><span><b class="j-b">BOM</b> até 0,38 s</span><span><b class="j-l">LENTO</b> acima</span></div>
         <div class="help">
           <kbd>Ritmo</kbd><span>enche a barra: x2, x3, x4, x6 e x8 FEVER. Erro esvazia.</span>
@@ -552,7 +547,7 @@ const DIFF=[{name:'Cadete',spd:.8,rate:.8,shields:4},{name:'Piloto',spd:1.05,rat
 const TIERS=[{h:0,m:1,c:'#9be7ff',n:'x1'},{h:15,m:2,c:'#5cf2c8',n:'x2'},{h:35,m:3,c:'#ffe36e',n:'x3'},{h:55,m:4,c:'#ff9f43',n:'x4'},{h:75,m:6,c:'#ff4fd8',n:'x6'},{h:92,m:8,c:'#ffffff',n:'x8 FEVER'}];
 const JUDGE=[{max:.15,n:'PERFEITO',c:'j-p',heat:7,pts:3},{max:.23,n:'ÓTIMO',c:'j-o',heat:4.5,pts:2},{max:.38,n:'BOM',c:'j-b',heat:2.2,pts:1},{max:1e9,n:'LENTO',c:'j-l',heat:0,pts:.5}];
 let lang=store.get('tecla-lang')||'pt',diff=+(store.get('tecla-dif')||1);
-let accents=store.get('tecla-acc')!=='0',MODE=store.get('tecla-mode')||'A';
+let accents=store.get('tecla-acc')!=='0',MODE='A';
 const norm=w=>w.normalize('NFD').replace(/[\u0300-\u036f]/g,'');
 const recKey=()=>`tecla2-rec-${lang}-${diff}${accents?'':'-sa'}`;
 function seg(id,val,fn){const el=$(id);const set=v=>el.querySelectorAll('button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.v==String(v)));set(val);
@@ -566,7 +561,6 @@ function renderRank(el,me){el.innerHTML='';getTop().slice(0,5).forEach((r,i)=>{c
 function showRec(){$('recStart').textContent=recText()}
 seg('sLang',lang,v=>{lang=v;store.set('tecla-lang',v)});
 seg('sDiff',diff,v=>{diff=+v;store.set('tecla-dif',v)});
-seg('sMode',MODE,v=>{MODE=v;store.set('tecla-mode',v)});
 {const a=document.getElementById('acc'),t=document.getElementById('accTxt');const sync=()=>{t.textContent=accents?'á, ã, ç, é, ñ são letras diferentes de a, c, e, n':'desligado: digite as palavras sem acento (ç vira c, ñ vira n)'};
  a.checked=accents;sync();a.addEventListener('change',()=>{accents=a.checked;store.set('tecla-acc',accents?'1':'0');sync();showRec()})}
 showRec();
@@ -1604,7 +1598,7 @@ function start(){
   ['pStart','pOver','pPause'].forEach(id=>$(id).hidden=true);
   inp.value='';done=0;inp.focus();hud();
 }
-const IMG1=new Image(),IMG2=new Image();IMG1.src='derrota.jpg';IMG2.src='peta.jpg';
+const IMG1=new Image(),IMG2=new Image();
 const fc=$('foto'),fctx=fc.getContext('2d'),FW=640,FH=380,OUT=fctx.createImageData(FW,FH);
 function coverDraw(ctx,img,py){const s2=Math.max(FW/img.naturalWidth,FH/img.naturalHeight),w=img.naturalWidth*s2,h=img.naturalHeight*s2;ctx.drawImage(img,(FW-w)/2,(FH-h)*py,w,h)}
 let SRC1=null,morphId=0;
@@ -1657,8 +1651,7 @@ function over(){
      renderRank($('rankOver'),null);$('recOver').textContent=recText()}
     if(!mA)sign();$('pOver').hidden=false;$('pOver').scrollTop=0;if(!$('nmForm').hidden)$('nmIn').focus({preventScroll:true});else $('bAgain').focus({preventScroll:true});
   };
-  if(S.mode==='A')deathScene(()=>{if(S!==SS||SS.home)return;if(rec&&SS.pts>0)santa(show);else show()});
-  else{ship.visible=false;explode({x:ship.position.x,y:ship.position.y,t:{color:0x9be7ff,size:30}},true);setTimeout(show,1300)}
+  {ship.visible=false;explode({x:ship.position.x,y:ship.position.y,t:{color:0x9be7ff,size:30}},true);setTimeout(show,1300)}
 }
 function pause(p){if(!S||!S.playing)return;S.paused=p;$('pPause').hidden=!p;$('bPause').textContent=p?'Continuar':'Pausar';if(p)$('bResume').focus();else{S.lastKey=performance.now()/1000;inp.focus()}}
 
@@ -1686,7 +1679,7 @@ document.addEventListener('keydown',e=>{
 });
 box.addEventListener('pointerdown',e=>{if(!e.target.closest('.panel')&&S&&S.playing&&!S.paused){e.preventDefault();inp.focus()}});
 window.addEventListener('blur',()=>{if(S&&S.playing&&!S.paused)pause(true)});
-$('bStart').addEventListener('click',()=>{if(MODE==='A')playIntro(start);else start()});
+$('bStart').addEventListener('click',()=>start());
 $('cskip').addEventListener('click',finishIntro);
 function goHome(){
   if(INTRO.on){INTRO.done=null;finishIntro()}
