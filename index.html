@@ -323,6 +323,11 @@ body.mobile .kwrap{display:none}
 body.mobile .wrap{max-width:460px}
 body.mobile #game{min-height:200px}
 #bMobile[aria-pressed=true]{border-color:var(--ice);color:var(--ice);box-shadow:inset 0 0 0 1px var(--ice)}
+.upd{position:fixed;inset:0;z-index:100;display:grid;place-items:center;padding:16px;background:#05020aee;backdrop-filter:blur(6px)}
+.upd[hidden]{display:none}
+.upd .box{text-align:center;max-width:420px}
+.upd .box b{display:block;font:700 28px/1.15 "Chakra Petch",sans-serif;margin:0 0 8px;color:var(--ice)}
+.upd .box p{margin:0 0 18px}
 #inp{position:absolute;left:0;bottom:0;width:1px;height:1px;opacity:0;font-size:16px;border:0;padding:0}
 @media(max-width:980px){.heat{top:104px}.judge{top:62%}}
 @media(max-width:600px){.hud{padding:8px 10px}.hud .g{gap:10px}.hud b{font-size:18px}.heat{top:96px}.lb{font-size:16px}.lb.boss{font-size:20px}.bot{display:none}.res b{font-size:19px}}
@@ -453,6 +458,7 @@ body.mobile #game{min-height:200px}
 
 </div>
 
+<div class="upd" id="upd" hidden role="alertdialog" aria-labelledby="updT"><div class="box"><b id="updT">Nova versão do jogo</b><p>Saiu uma atualização. Atualize para continuar jogando.</p><button class="go" id="updBtn">Atualizar agora</button></div></div>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
 <script src="https://cdn.jsdelivr.net/npm/three@0.128.0/examples/js/shaders/CopyShader.js"></script>
 <script src="https://cdn.jsdelivr.net/npm/three@0.128.0/examples/js/shaders/LuminosityHighPassShader.js"></script>
@@ -1649,6 +1655,7 @@ function over(){
     {const t=getTop(),qual=S.pts>0&&(t.length<10||S.pts>t[t.length-1].p),f=$('nmForm');f.hidden=!qual;
      if(qual){$('nmLbl').textContent=(t.length===0||S.pts>t[0].p)&&S.pts>=best?'Novo recorde! Coloque seu nome:':'Você entrou no Top 10! Coloque seu nome:';$('nmIn').value=store.get('tecla-nome')||'';f.dataset.pts=Math.round(S.pts);f.dataset.wave=S.wave}
      renderRank($('rankOver'),null);$('recOver').textContent=recText()}
+    if(updPending){updPending=false;showUpd()}
     if(!mA)sign();$('pOver').hidden=false;$('pOver').scrollTop=0;if(!$('nmForm').hidden)$('nmIn').focus({preventScroll:true});else $('bAgain').focus({preventScroll:true});
   };
   {ship.visible=false;explode({x:ship.position.x,y:ship.position.y,t:{color:0x9be7ff,size:30}},true);setTimeout(show,1300)}
@@ -1679,7 +1686,14 @@ document.addEventListener('keydown',e=>{
 });
 box.addEventListener('pointerdown',e=>{if(!e.target.closest('.panel')&&S&&S.playing&&!S.paused){e.preventDefault();inp.focus()}});
 window.addEventListener('blur',()=>{if(S&&S.playing&&!S.paused)pause(true)});
-$('bStart').addEventListener('click',()=>start());
+// ---- versão obrigatória ----
+const APP_VERSION='2026-12-13.1';let latestV=null,updPending=false;
+function showUpd(){if(S&&S.playing&&!S.paused){updPending=true;return}$('upd').hidden=false;$('updBtn').focus()}
+function checkVersion(){return fetch('version.json?t='+Date.now(),{cache:'no-store'}).then(r=>r.ok?r.json():null).then(j=>{if(j&&j.v&&j.v!==APP_VERSION){latestV=j.v;showUpd();return true}return false}).catch(()=>false)}
+$('updBtn').addEventListener('click',()=>{const u=new URL(location.href);u.searchParams.set('v',latestV||Date.now());location.replace(u.toString())});
+checkVersion();setInterval(checkVersion,180000);
+document.addEventListener('visibilitychange',()=>{if(!document.hidden)checkVersion()});
+$('bStart').addEventListener('click',()=>{if(latestV){showUpd();return}start()});
 $('cskip').addEventListener('click',finishIntro);
 function goHome(){
   if(INTRO.on){INTRO.done=null;finishIntro()}
