@@ -200,7 +200,7 @@ kbd{font:600 13px "Chakra Petch",sans-serif;border:1px solid var(--line);border-
 <script src="https://cdn.jsdelivr.net/npm/three@0.128.0/examples/js/postprocessing/UnrealBloomPass.js"></script>
 <script>
 (()=>{
-const APP_VERSION='2026-12-14.4';
+const APP_VERSION='2026-12-14.5';
 const $=id=>document.getElementById(id),rnd=(a,b)=>a+Math.random()*(b-a),clamp=(v,a,b)=>Math.max(a,Math.min(b,v));
 const store={get(k){try{return localStorage.getItem(k)}catch(e){return null}},set(k,v){try{localStorage.setItem(k,v)}catch(e){}}};
 const fmt=n=>Math.round(n).toLocaleString('pt-BR');
@@ -612,10 +612,11 @@ function loseLife(){G.lives--;explode(ship.position.x,ship.position.y,0x9be7ff,3
   if(G.lives<=0){gameOver();return}toast('Nave atingida!',G.lives+(G.lives>1?' vidas restantes':' vida restante'),1400)}
 
 // ---------- tiros inimigos, bombas e raios ----------
-const ESHOT={h:{c:0xffa04a,s:22,r:10},p:{c:0xff3b6b,s:16,r:11},l:{c:0x7dff6a,s:9,r:9},b:{c:0xff8a3d,s:30,r:16}};
+const ESHOT={e:{c:0x7dff6a,s:24,r:12},h:{c:0xffa04a,s:22,r:10},p:{c:0xff3b6b,s:16,r:11},l:{c:0x7dff6a,s:9,r:9},b:{c:0xff8a3d,s:30,r:16}};
 function eShot(x,y,ang,spd,kind='p'){const K=ESHOT[kind],s=new THREE.Sprite(new THREE.SpriteMaterial({map:GLOW,color:K.c,...ADD,rotation:kind==='l'?-ang:0}));
   if(kind==='l')s.scale.set(9,34,1);else s.scale.set(K.s,K.s,1);s.position.set(x,y,5);scene.add(s);const k=bulK();
   G.eshots.push({s,x,y,vx:Math.sin(ang)*spd*k,vy:Math.cos(ang)*spd*k,kind,r:K.r,t:0,fuse:rnd(1.7,2.5),a:ang,sp:spd*k})}
+function etFire(x,y,ang,spd,pilot){eShot(x,y,ang,spd,'e');flashAt(x,y,0x7dff6a,46,.15);flashAt(x,y,0xffffff,18,.1);tone(1500,.09,'square',.025,500);if(pilot)pilot.userData.kick=.25}
 function burst(b){b.dead=true;flashAt(b.x,b.y,0xffc93c,90,.3);ring(b.x,b.y,0xff8a3d,90,.35);noise(.3,.14,900,'lowpass');const n=8+Math.min(6,G.wave>>2);for(let i=0;i<n;i++)eShot(b.x,b.y,i/n*6.283+b.t,170,'p')}
 function beam(e,ox,charge,dur,w,track,col=0xff2e63){const m=new THREE.Mesh(planeGeo,new THREE.MeshBasicMaterial({color:col,...ADD,opacity:0}));scene.add(m);
   const c=glow(0xffffff,w*3,0);scene.add(c);G.beams.push({e,ox,x:e.x+ox,sy:e.y,charge,dur,w,track,col,t:0,m,c});tone(180,charge,'sawtooth',.05,600)}
@@ -707,6 +708,7 @@ function bossUpdate(e,dt,px,py){const B=BOSSES[e.bv];if(e.hp<e.max*.5&&!e.raged)
   else if(v===2){// Rei Alienígena
     const u=e.g.userData,tx=clamp(px,-W*.35,W*.35);e.x+=(tx-e.x)*Math.min(1,dt*.6);e.y=e.ty+Math.sin(e.t*1.2)*14;
     u.lights.forEach((s,i)=>{const a=i/u.lights.length*6.283+e.t*3;s.position.set(Math.cos(a)*100,-2,Math.sin(a)*100)});u.pilot.rotation.z=Math.sin(e.t*2)*.12;
+    e.aux3=(e.aux3??1)-dt;if(e.aux3<=0){e.aux3=(rage?.55:.9)/fk;etFire(e.x,e.y+40,aim(e.x,e.y+40),300,u.pilot)}
     e.fireT-=dt;if(e.fireT<=0){e.fireT=1.2/fk;for(const sd of[-1,0,1])eShot(e.x+sd*70,e.y-30,aim(e.x+sd*70,e.y-30),330,'l')}
     e.aux-=dt;if(e.aux<=0){e.aux=(rage?4:6)/fk;if(G.ents.length<26){for(const sd of[-1,1])spawn('et',e.x+sd*60,e.y-40,{vy:-80});squad(3)}}
     e.aux2-=dt;if(e.aux2<=0){e.aux2=rage?3.5:5;beam(e,-70,1,.8,26,false,0x7dff6a);beam(e,70,1,.8,26,false,0x7dff6a)}}
@@ -756,11 +758,12 @@ function update(dt){
     else if(T==='gunner'||T==='tank'){const ty=H*(T==='tank'?.22:.3);if(e.y>ty)e.y+=e.vy*vs*dtE;else{e.x+=Math.sin(e.t*.9+e.ph)*110*dtE;e.y+=e.vy*.12*vs*dtE}
       e.fireT-=dtE;if(e.fireT<=0&&e.y<H/2-20){e.fireT=(T==='tank'?rnd(1.8,2.6):rnd(1.2,2))/fk;if(T==='tank'){const n=G.wave>=8?7:5;for(let a=0;a<n;a++)eShot(e.x,e.y-20,aim()+(a-(n-1)/2)*.2,200)}else{eShot(e.x,e.y-18,aim(),280,'l');if(G.wave>=6)eShot(e.x,e.y-18,aim(),200)}}}
     else if(T==='ufo'){const u=e.g.userData;
-      if(e.st===0){e.y+=e.vy*vs*dtE;if(e.y<=e.ty){e.st=1;e.aux=0}}
-      else{const tx=clamp(px+Math.sin(e.t*.7+e.ph)*W*.25,-W/2+50,W/2-50);e.x+=(tx-e.x)*Math.min(1,dtE*.9);e.y+=(e.ty+Math.sin(e.t*1.5)*14-e.y)*Math.min(1,dtE*3);e.g.rotation.z=clamp((e.x-tx)/300,-.35,.35);
-        e.fireT-=dtE;if(e.fireT<=0){e.fireT=rnd(2,3)/fk;e.aux=G.wave>=8?4:3;e.aux2=0}
-        if(e.aux>0){e.aux2-=dtE;if(e.aux2<=0){e.aux--;e.aux2=.14;eShot(e.x,e.y-14,aim(),340,'l')}}}
-      u.lights.forEach((s,i)=>{const a=i/u.lights.length*6.283+e.t*4;s.position.set(Math.cos(a)*30,-1,Math.sin(a)*30)});u.pilot.rotation.z=Math.sin(e.t*3)*.2;u.pilot.position.y=6+Math.sin(e.t*5)*1.2}
+      if(e.st===0){e.y+=e.vy*vs*dtE;if(e.y<=e.ty){e.st=1}}
+      else{const tx=clamp(px+Math.sin(e.t*.7+e.ph)*W*.25,-W/2+50,W/2-50);e.x+=(tx-e.x)*Math.min(1,dtE*.9);e.y+=(e.ty+Math.sin(e.t*1.5)*14-e.y)*Math.min(1,dtE*3);e.g.rotation.z=clamp((e.x-tx)/300,-.35,.35)}
+      if(e.y<H/2-30){e.fireT-=dtE;if(e.fireT<=0){e.fireT=rnd(1.3,2.1)/fk;e.aux=G.wave>=8?5:3;e.aux2=0}
+        if(e.aux>0){e.aux2-=dtE;if(e.aux2<=0){e.aux--;e.aux2=.13;etFire(e.x,e.y+4,aim(),330,u.pilot)}}}
+      u.lights.forEach((s,i)=>{const a=i/u.lights.length*6.283+e.t*4;s.position.set(Math.cos(a)*30,-1,Math.sin(a)*30)});u.pilot.rotation.z=Math.sin(e.t*3)*.2;u.pilot.position.y=6+Math.sin(e.t*5)*1.2;
+      u.pilot.scale.setScalar(.6*(1+Math.max(0,u.pilot.userData.kick||0)));u.pilot.userData.kick=(u.pilot.userData.kick||0)-dtE*2}
     else if(T==='bomber'){const u=e.g.userData;
       if(e.y>e.ty)e.y+=e.vy*vs*dtE;
       else{e.x+=e.vx*dtE*(e.hp<e.max*.5?1.6:1);if(Math.abs(e.x)>W/2-70){e.vx*=-1;e.x=clamp(e.x,-W/2+70,W/2-70)}e.y=e.ty+Math.sin(e.t*1.1)*10;
@@ -780,7 +783,7 @@ function update(dt){
     else if(T.startsWith('rock')){e.x+=e.vx*dtE;e.y+=e.vy*vs*dtE;if(Math.abs(e.x)>W/2+e.r)e.vx*=-1}
     else if(T==='gold'){e.x+=e.vx*dtE;e.y+=Math.sin(e.t*3)*40*dtE;e.g.rotation.y+=dtE*2;e.g.userData.lights.forEach((s,i)=>{const a=i/10*6.283+e.t*4;s.position.set(Math.cos(a)*35,-1,Math.sin(a)*35)});if(Math.abs(e.x)>W/2+120){e.dead=true;dispose(e.g)}}
     else if(T==='et'){e.y+=e.vy*vs*dtE;e.x+=Math.sin(e.t*1.6+e.ph)*90*dtE;e.g.rotation.z=Math.sin(e.t*3)*.25;const a1=e.g.userData['arm-1'],a2=e.g.userData.arm1;if(a1){a1.rotation.z=-.9+Math.sin(e.t*8)*.6;a2.rotation.z=.9-Math.sin(e.t*8)*.6}
-      if(G.wave>=4){e.fireT-=dtE;if(e.fireT<=0){e.fireT=rnd(3,5)/fk;if(e.y<H/2-20)eShot(e.x,e.y-10,aim(),170)}}}
+      e.fireT-=dtE;if(e.fireT<=0){e.fireT=rnd(1.6,2.8)/fk;if(e.y<H/2-20){etFire(e.x,e.y+6,aim(),220);if(G.wave>=5)etFire(e.x,e.y+6,aim()+.25,220),etFire(e.x,e.y+6,aim()-.25,220)}}}
     else if(T==='smoke')smokeUpdate(e,dtE,px,py);
     else if(T==='boss')bossUpdate(e,dtE,px,py);
     if(e.dead)continue;
@@ -815,7 +818,7 @@ function update(dt){
       if(b.t>b.fuse||Math.hypot(b.x-px,b.y-py)<90){burst(b);continue}}
     b.x+=b.vx*dtE;b.y+=b.vy*dtE;b.s.position.set(b.x,b.y,5);
     if(b.y<-H/2-30||b.y>H/2+40||Math.abs(b.x)>W/2+30){b.dead=true;continue}
-    if(G.inv<=0&&Math.hypot(b.x-px,b.y-py)<b.r+8){b.dead=true;hitPlayer(b.kind==='b'?40:b.kind==='h'?30:b.kind==='l'?22:25)}}
+    if(G.inv<=0&&Math.hypot(b.x-px,b.y-py)<b.r+8){b.dead=true;hitPlayer(b.kind==='e'?24:b.kind==='b'?40:b.kind==='h'?30:b.kind==='l'?22:25)}}
   G.eshots=G.eshots.filter(b=>{if(b.dead)dispose(b.s);return!b.dead});
   updateBeams(dtE,px,py);
   // itens
