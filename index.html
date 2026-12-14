@@ -1684,7 +1684,7 @@ document.addEventListener('keydown',e=>{
 box.addEventListener('pointerdown',e=>{if(!e.target.closest('.panel')&&S&&S.playing&&!S.paused){e.preventDefault();inp.focus()}});
 window.addEventListener('blur',()=>{if(S&&S.playing&&!S.paused)pause(true)});
 // ---- versão obrigatória ----
-const APP_VERSION='2026-12-14.3';let latestV=null,updPending=false;
+const APP_VERSION='2026-12-14.4';let latestV=null,updPending=false;
 function showUpd(){if(S&&S.playing&&!S.paused){updPending=true;return}$('upd').hidden=false;$('updBtn').focus()}
 function checkVersion(){return fetch('version.json?t='+Date.now(),{cache:'no-store'}).then(r=>r.ok?r.json():null).then(j=>{if(j&&j.v&&j.v!==APP_VERSION){latestV=j.v;showUpd();return true}return false}).catch(()=>false)}
 $('updBtn').addEventListener('click',()=>{const u=new URL(location.href);u.searchParams.set('v',latestV||Date.now());location.replace(u.toString())});

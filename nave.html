@@ -156,7 +156,7 @@ kbd{font:600 13px "Chakra Petch",sans-serif;border:1px solid var(--line);border-
           <button aria-pressed="true">Modo B<small>Nave · tiro</small></button>
         </div>
         <h2>Proteja o espaço</h2>
-        <p>Destrua alienígenas e asteroides. Pegue upgrades, guarde as bombas atômicas para os apertos e encha a barra do especial destruindo sem levar dano. A cada onda os inimigos ficam mais fortes, e a cada 3 ondas vem um dos 20 chefões, do nível 1 ao 20.</p>
+        <p>Destrua alienígenas e asteroides. Pegue upgrades, guarde as bombas atômicas para os apertos e encha a barra do especial destruindo sem levar dano. A cada onda os inimigos ficam mais fortes, e a cada 2 ondas vem um dos 20 chefões, do nível 1 ao 20.</p>
         <div class="help">
           <kbd>Setas / WASD</kbd><span>mover a nave (frente, trás e lados) · tiro automático</span>
           <kbd>Shift</kbd><span>turbo (acelera tudo e vale mais pontos)</span>
@@ -200,7 +200,7 @@ kbd{font:600 13px "Chakra Petch",sans-serif;border:1px solid var(--line);border-
 <script src="https://cdn.jsdelivr.net/npm/three@0.128.0/examples/js/postprocessing/UnrealBloomPass.js"></script>
 <script>
 (()=>{
-const APP_VERSION='2026-12-14.3';
+const APP_VERSION='2026-12-14.4';
 const $=id=>document.getElementById(id),rnd=(a,b)=>a+Math.random()*(b-a),clamp=(v,a,b)=>Math.max(a,Math.min(b,v));
 const store={get(k){try{return localStorage.getItem(k)}catch(e){return null}},set(k,v){try{localStorage.setItem(k,v)}catch(e){}}};
 const fmt=n=>Math.round(n).toLocaleString('pt-BR');
@@ -554,16 +554,16 @@ function pickType(n){const w={drone:Math.max(1.5,6-n*.4),rock:2.2,et:1.4,zig:n>=
     spiker:n>=3?1.3+n*.1:0,bomber:n>=3?.7+n*.08:0,tank:n>=4?.7+n*.08:0,worm:n>=4?.35+n*.04:0,eye:n>=6?.4+n*.05:0};
   let tot=0;for(const k in w)tot+=w[k];let r=Math.random()*tot;for(const k in w){r-=w[k];if(r<=0)return k}return'drone'}
 const WAVE_MSG={1:'Proteja o setor',2:'Esquadrilhas e discos pilotados por ETs',3:'Esquadrilha da Fumaça, bombardeiros e caçadores',4:'Monstros espaciais à vista',6:'O olho está observando'};
-const bossNo=()=>G.rush?G.wave-1:G.wave/3-1;
+const bossNo=()=>G.rush?G.wave-1:G.wave/2-1;
 function startWave(){G.wave++;const n=G.wave;
   if(G.rush){G.queue=['boss'];G.spawnT=1.2;const bn=bossNo(),B=BOSSES[bn%20];toast('Chefão '+(bn+1)+(bn<20?'/20':''),B.name+' · nível '+(B.lv+Math.floor(bn/20)*20));hud();return}
-  const q=[],cnt=Math.min(42,7+Math.round(n*2.6));
+  const q=[],cnt=Math.min(90,8+n*5);
   for(let i=0;i<cnt;i++)q.push(pickType(n));
   if(n>=2||Math.random()<.5)q.splice(rnd(2,q.length)|0,0,'gold');
-  if(n%3===0)q.push('boss');
-  G.queue=q;G.spawnT=.6;const B=n%3===0?BOSSES[bossNo()%20]:null;
-  toast('Onda '+n,B?'Chefão '+(bossNo()+1)+(bossNo()<20?'/20':'')+' a caminho: '+B.name+' · nível '+B.lv:WAVE_MSG[n]||(n>6?'Inimigos mais fortes e mais rápidos':''));hud()}
-function squad(cnt){cnt=cnt||Math.min(7,4+Math.floor(G.wave/4));const cx=rnd(-W*.22,W*.22),ph=rnd(0,6.3),ty=rnd(H*.12,H*.28);
+  if(n%2===0)q.push('boss');
+  G.queue=q;G.spawnT=.6;const B=n%2===0?BOSSES[bossNo()%20]:null;
+  toast('Onda '+n+' · '+cnt+' inimigos',B?'Chefão '+(bossNo()+1)+(bossNo()<20?'/20':'')+' a caminho: '+B.name+' · nível '+B.lv:WAVE_MSG[n]||(n>6?'Inimigos mais fortes e mais rápidos':''));hud()}
+function squad(cnt){cnt=cnt||Math.min(9,4+Math.floor(G.wave/3));const cx=rnd(-W*.22,W*.22),ph=rnd(0,6.3),ty=rnd(H*.12,H*.28);
   for(let i=0;i<cnt;i++){const slot=i-(cnt-1)/2,e=spawn('fighter',cx+slot*46,H/2+40+Math.abs(slot)*34);e.cx=cx;e.ox=slot*46;e.ty=ty+Math.abs(slot)*30;e.ph=ph;e.vy=-220;e.dive=3.5+i*.55+rnd(0,.3)}}
 function bossIntro(B){toast('⚠ '+B.name,'CHEFÃO · NÍVEL '+B.lv,2400);G.shake=12;tone(90,1.2,'sawtooth',.15,45);tone(140,1.2,'square',.05,70)}
 function toast(b,s,ms=1500){const t=$('toast');t.firstElementChild.textContent=b;t.lastElementChild.textContent=s||'';t.classList.add('show');clearTimeout(toast.t);toast.t=setTimeout(()=>t.classList.remove('show'),ms)}
@@ -630,7 +630,7 @@ function updateBeams(dt,px,py){for(const b of G.beams){b.t+=dt;const e=b.e,alive
 
 // ---------- chefões ----------
 // ---------- chefões gerados (níveis 1–20) ----------
-const effW=()=>G.rush?G.wave*3:G.wave;
+const effW=()=>G.rush?G.wave*2:G.wave;
 function bossOrigin(e){return[e.x,e.y-e.r*.35]}
 function doAtk(e,a,px,py,B){const [ox,oy]=bossOrigin(e),aim=(x=ox,y=oy)=>Math.atan2(px-x,py-y),sp=1+B.lv*.015,kind=a.kind||'p',sch=(t,f)=>e.sched.push({t,f});
   switch(a.k){
@@ -739,8 +739,8 @@ function update(dt){
   if(G.between>0){G.between-=dt;if(G.between<=0)startWave()}
   else if(G.queue.length){G.spawnT-=dtE*G.scroll;if(G.spawnT<=0){const k=G.queue[0];
     if(k==='boss'&&G.ents.some(e=>e.type!=='gold'))G.spawnT=.5;
-    else{G.queue.shift();if(k==='fighterSq')squad();else if(k==='smokeSq')smokeSquad(Math.min(7,5+Math.floor(G.wave/8)));else if(k==='boss'){const bn=bossNo(),e=spawn('boss',0,null,{bv:bn});bossIntro(e.T)}else spawn(k);
-      G.spawnT=Math.max(.28,1.05*Math.pow(.93,G.wave-1))*rnd(.7,1.3)*(k==='fighterSq'||k==='smokeSq'?2.4:1)}}}
+    else{G.queue.shift();if(k==='fighterSq')squad();else if(k==='smokeSq')smokeSquad(Math.min(9,5+Math.floor(G.wave/4)));else if(k==='boss'){const bn=bossNo(),e=spawn('boss',0,null,{bv:bn});bossIntro(e.T)}else spawn(k);
+      G.spawnT=Math.max(.2,1.0*Math.pow(.92,G.wave-1))*rnd(.7,1.3)*(k==='fighterSq'||k==='smokeSq'?2.4:1)}}}
   else if(!G.ents.some(e=>!e.dead&&e.type!=='gold')){const bonus=G.wave*500;G.pts+=bonus;toast('Onda '+G.wave+' limpa','bônus +'+fmt(bonus),1800);G.between=2.2}
   // inimigos
   const px=ship.position.x,py=ship.position.y,fk=fireK();
